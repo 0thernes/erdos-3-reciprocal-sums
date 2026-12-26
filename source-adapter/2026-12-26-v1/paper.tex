@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=1in}
+\newcommand{\N}{\mathbb N}
+\title{Exact source-to-independent reciprocal progression adapter}
+\author{Alexander Stephen Donahue\\Independent Researcher, Spokane, Washington\\ORCID 0009-0006-8168-9648}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We connect the literal upstream named double-logarithmic density theorem for Erd\H{o}s Problem 3 to our separately kernel-checked conditional reciprocal-sum implication. All quantifiers, finite extremal definitions, progression properness and zero treatment are matched. We also give a direct explicit implication from the stronger conditional single-logarithmic density envelope to the literal upstream envelope, but not conversely. The mathematical adapter is proved here; the separate Lean source draft has not yet been compiled in a common environment.
+\end{abstract}
+\section{Scope and pinned statements}
+The upstream source is OpenAI Family 159 at revision
+\begin{center}\texttt{3344da59991ed94f9ba711217b29c1d760badfa6}.\end{center}
+Its \texttt{Model.lean} defines
+\[
+\begin{split}
+H(A,k)&:\ \exists a,d\in\N,\ d>0\ \land\ (\forall i<k,\ a+id\in A),\\
+F(A,k)&:\ \neg H(A,k),\\
+r_k(N)&=\max\{|S|:S\subseteq[1,N],\ F(S,k)\},\\
+w_A(n)&=\begin{cases}1/n&n\in A,\\0&n\notin A,\end{cases}
+\end{split}
+\]
+where $1/0=0$ in Lean's field. Here $[1,N]$ is the inclusive natural-number interval. The maximum is actually a finite supremum in $\N$ with empty value zero; for $k\ge1$ the empty set is an admissible candidate and the supremum is attained. The exact statement of \texttt{QuantitativeDensityBound k} is
+\[
+\exists C,c,\eta\in\mathbb R,\ C>0,\ c>0,\ \eta>0,\quad
+\forall N\in\N,\ N\ge3:\quad
+r_k(N)\le CN\exp[-c(\log\log N)^{1+\eta}].
+\tag{D}
+\]
+The named theorem in \texttt{Results/Conclusions.lean} is
+\begin{center}\texttt{OAI.Erdos3.manuscriptQuantitativeDensityTheorem}\end{center}
+Its statement is $\forall k\in\N,\ k\ge3\Rightarrow(D)$, with constants permitted to depend on $k$. All logarithms are natural, powers are real, no explicit values for constants are named. This is not the manuscript's single-logarithm rate.
+
+Our independent repository's exact revision is
+\begin{center}\texttt{cabd88f327a5a06d0a2da45115016b57a9599e18}.\end{center}
+The own \texttt{Progression.lean} statement
+\texttt{contains\_progression\_of\_divergence} has $A\subseteq\N$, fixed $k\in\N$, $0\notin A$, $C\ge0,c,\eta>0$, eventual finite-set bound
+\[
+\forall^{\rm eventually}N\in\N:\ \forall S\subseteq[1,N],\ F_{\rm own}(S,k)
+\Rightarrow |S|\le CN\exp[-c(\log\log N)^{1+\eta}],
+\tag{I}
+\]
+and as premise nonsummability of $(1/n)_{n\in A}$ indexed by the subtype. It concludes exactly $H(A,k)$. It does not prove $(I)$ from first principles. MSC2020: 11B25, 11B30, 05D10.
+
+\section{Exact finite-set and progression matching}
+The original Lean source \texttt{Results/Basic.lean} declares
+\[
+\texttt{card\_le\_extremalNumber}:\quad
+ S\subseteq\operatorname{Finset.Icc}(1,N),\ F(S,k)
+ \ \Longrightarrow\ S.\mathrm{card}\le r_k(N),
+\]
+with $k,N\in\N,S$ a finite set of naturals, cardinal inequality in $\N$. Proof: $S$ belongs to the filtered powerset by precisely these two hypotheses; its cardinal is therefore bounded by that finite supremum. Its companion \texttt{exists\_extremalSet} assumes $0<k$ and gives an attaining $S$ for every $N$. The upper bound $r_k(N)\le N$ is immediate from card inclusion.
+
+Own $F_{\rm own}(A,k)$ unfolds to $\neg\exists x,d\in\N,0<d\land\forall i<k,x+id\in A$. The bound-variable name change $x=a$ is immaterial; this is definitionally the same as $F(A,k)$. For $k\ge1$, existence of a positive-step AP is the same as existence of a strictly increasing AP of $k$ naturals, with no modular wrap or repeated-point convention; for $k=1$ the positive step is an unused witness and for $k=0$ the condition on the points is vacuous. No proof uses a negative step or a signed integer lift in this final adapter.
+
+Fix $k\ge3$ and choose $C,c,\eta$ from $(D)$. For every $N\ge3$, finite-set inclusion gives the cardinal inequality above, whose cast to $\mathbb R$ preserves order. Combining it with $(D)$ proves $(I)$, with the same three constants and explicit eventual threshold $N_0=3$. Also $C>0$ implies the own $C\ge0$. Conversely, if $(I)$ holds at threshold $N_0$, selecting an attaining set for each $N$ yields $(D)$ at $N\ge\max(3,N_0)$ with these constants. Set $L=\max(3,N_0)$ and replace the prefactor by
+\[
+C'=\max\{C,\exp[c(\log\log L)^{1+\eta}]\}.
+\tag{P}
+\]
+For $3\le N<L$, $\log\log N>0$ (as $e<3$), its positive power is monotone and $r_k(N)\le N$. Thus $C'N\exp[-c(\log\log N)^{1+\eta}]\ge N$. This proves all-N $(D)$ with positive $C'$, without requiring $N_0$ to be computably extracted from an existential eventual statement.
+
+\section{Zero and quantifier transfer}
+Let $A\subseteq\N$ and suppose $\neg\mathrm{Summable}(w_A)$. Set $B=A\setminus\{0\}$. Pointwise $w_A(n)=w_B(n)$ because at $n=0$ either choice has zero inverse, and elsewhere membership agrees. The independent \texttt{reciprocal\_subtype\_iff} identifies indicator summability with the subtype-indexed sum. Therefore $\neg\mathrm{Summable}((1/n)_{n\in B})$ and $0\notin B$ exactly as required by the independent theorem. For each $k\ge3$ use $(I)$ above to obtain a proper positive-step progression in $B$, hence in $A$. For $k<3$ take a prefix of the length-three progression, retaining the same positive step; even for $k=0$ the condition is satisfied. This proves the exact upstream \texttt{ReciprocalProgressionTheorem} from upstream $(D)$ via the independent final implication. It also supplies strictly positive starting point, though the upstream definition does not require this. If one directly uses a finite prefix of $B$, the own count $|B\cap[0,N)|$ is at most $r_k(N)$ since $0\notin B$ and all counted points lie in $[1,N]$; there is no off-by-one shift in the upper bound.
+
+\section{Stronger conditional envelope}
+Suppose, separately, a valid stronger conditional theorem establishes
+\[
+r_k(N)\le A N\exp[-a(\log N)^\alpha],\quad N\ge N_0,
+\qquad A,a,\alpha>0 .
+\tag{S}
+\]
+This is the form obtained from the conditional fixed-depth polynomial budget map if all its compound premises are met; these premises are not proved by the present adapter. For $N\ge\max(3,N_0)$ put $x=\log\log N>0$. The elementary inequality $e^t\ge t^2/2$ for $t\ge0$ follows from the nonnegative exponential series. With $t=\alpha x$ it gives
+\[
+a(\log N)^\alpha=a e^{\alpha x}\ge \frac{a\alpha^2}{2}x^2 .
+\]
+Hence $(S)$ implies $(D)$ with $\eta=1$, $c=a\alpha^2/2$, $C=A$ above the explicit threshold, and the prefix prefactor from $(P)$ for all $N\ge3$. If the conditional descent theorem has a finite-prefix-ready envelope with $A=e^2$, it can be inserted directly; no hidden numerical improvement to the exponent follows. The implication of numerical envelopes is strict: for any $c,\eta,a,\alpha>0$,
+\[
+\frac{e^{-c x^{1+\eta}}}{e^{-a e^{\alpha x}}}
+ =\exp[a e^{\alpha x}-c x^{1+\eta}]\longrightarrow\infty .
+\]
+Indeed any integer $m>1+\eta$ gives $e^{\alpha x}\ge(\alpha x)^m/m!$. No fixed prefactor upgrades the named double-log bound to a positive single-log power by this comparison. This is not a disproof of the stronger arithmetic-progression theorem itself.
+
+\paragraph{Log bases.}
+If $(S)$ uses base $b>1$, substitute $a'=a/(\log b)^\alpha$ exactly. If a double-log bound uses $\log_b\log_b N$, then for $x=\log\log N$ it equals $(x-\log\log b)/\log b$. For $x\ge\max(1,2|\log\log b|)$ this is at least $x/(2\log b)>0$. One may therefore take $c'=c/(2\log b)^{1+\eta}$ and apply $(P)$ after the larger threshold $\left\lceil\exp\exp(\max(1,2|\log\log b|))\right\rceil$. For base $e$ the rates agree exactly. For base $2$, $\log\log2<0$, so the factor $2$ is unnecessary once $N\ge3$. These are valid sufficient thresholds, not claimed optimizers.
+
+\section{Verification architecture and residual gates}
+The source pin is Lean 4.34.1 and Mathlib commit starting \texttt{d13f23b}; our historical independent fresh replay is Lean 4.35.0-rc2 and Mathlib commit starting \texttt{0653561}. Old oleans are not interchangeable. After successful pinned source build and fresh checker of the named upstream density theorem, create an isolated sibling project using the exact source toolchain, all its transitive package locks and source modules, and the independent three source modules. Rebuild the independent modules in this single environment; if source compatibility patches are necessary, record their own new version and hashes rather than altering the historic evidence. The new source draft imports \texttt{Conclusions} and \texttt{Progression}, defines the adapters and an explicit joined theorem, and prints axioms. It has not been elaborated or kernel-checked. Compile it serially, reject placeholders, audit the actual theorem types and transitive axioms and run a fresh independent kernel replay. The expected standard permitted axioms do not constitute an observed axiom report.
+
+The source comparator's exact target is the upstream named reciprocal theorem, not the new adapter or stronger density theorem. Thus this mathematical conversion plus successful old independent replay do not themselves establish an upstream fresh replay, comparator acceptance, or a full independent proof of $(D)$ or $(S)$. The exact source and preceding packet hashes, finite controls and draft are included separately.
+\begin{thebibliography}{9}
+\bibitem{src} OpenAI, \emph{Quasipolynomial bounds for arithmetic progressions}, September 23, 2026, manuscript and named Lean statements at the pinned revision.
+\bibitem{own} A. S. Donahue, \emph{Reciprocal sums and progression-free density}, independent repository at the pinned revision.
+\end{thebibliography}
+\end{document}

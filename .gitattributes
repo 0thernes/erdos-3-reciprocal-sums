@@ -7,3 +7,5 @@ CHECKSUMS.sha256 -text
 # Preserve sealed v2 companion source and evidence bytes.
 quantitative-synthesis/2026-12-26-v2/** -text
 quantitative-synthesis/2026-12-26-v3/** -text
+# Preserve exact reviewed source-adapter draft and evidence bytes.
+source-adapter/2026-12-26-v1/** -text

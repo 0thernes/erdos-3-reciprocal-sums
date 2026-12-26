@@ -1,0 +1,115 @@
+{
+  "AP_definition_checks": 14329,
+  "base_conversion_controls": 556,
+  "exact_rate_controls": 112,
+  "extremal_card_checks": 6009,
+  "finite_prefix_inclusion_checks": 11309,
+  "negative_controls": 2,
+  "nonconverse_controls": 162,
+  "prefix_exponent_controls": 675,
+  "reciprocal_finite_checks": 4094,
+  "scope": "mathematical adapter, source draft uncompiled",
+  "small_extremal_table_k0_to6": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    [
+      0,
+      0,
+      1,
+      2,
+      3,
+      3,
+      3
+    ],
+    [
+      0,
+      0,
+      1,
+      3,
+      3,
+      4,
+      4
+    ],
+    [
+      0,
+      0,
+      1,
+      4,
+      4,
+      4,
+      5
+    ],
+    [
+      0,
+      0,
+      1,
+      4,
+      5,
+      5,
+      5
+    ],
+    [
+      0,
+      0,
+      1,
+      4,
+      5,
+      6,
+      6
+    ],
+    [
+      0,
+      0,
+      1,
+      4,
+      6,
+      7,
+      7
+    ],
+    [
+      0,
+      0,
+      1,
+      5,
+      7,
+      8,
+      8
+    ],
+    [
+      0,
+      0,
+      1,
+      5,
+      8,
+      8,
+      9
+    ]
+  ],
+  "small_k_prefix_checks": 4017,
+  "zero_pointwise_checks": 40962
+}

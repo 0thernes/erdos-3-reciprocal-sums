@@ -1,0 +1,79 @@
+-- UNCOMPILED source draft. Not a proof receipt. Compile all independent
+-- modules from source at the upstream exact Lean/Mathlib pins before this file.
+import OAI.Combinatorics.Progressions.Results.Conclusions
+import Progression
+
+open Filter
+namespace Family159JoinedAdapter
+
+theorem free_iff (A : Set ℕ) (k : ℕ) :
+    Family159Independent.APFree A k ↔ OAI.Erdos3.APFree A k := by
+  rfl
+
+theorem finite_count_of_source {k : ℕ}
+    (h : OAI.Erdos3.QuantitativeDensityBound k) :
+    ∃ C c eta : ℝ, 0 ≤ C ∧ 0 < c ∧ 0 < eta ∧
+      ∀ᶠ N : ℕ in atTop, ∀ S : Finset ℕ,
+        S ⊆ Finset.Icc 1 N →
+        Family159Independent.APFree (S : Set ℕ) k →
+        (S.card : ℝ) ≤ C * (N : ℝ) *
+          Real.exp (-c * (Real.log (Real.log (N : ℝ))) ^ (1 + eta)) := by
+  rcases h with ⟨C, c, eta, hC, hc, he, hbound⟩
+  refine ⟨C, c, eta, hC.le, hc, he, ?_⟩
+  filter_upwards [eventually_ge_atTop (3 : ℕ)] with N hN
+  intro S hSN hS
+  have hs : OAI.Erdos3.APFree (S : Set ℕ) k := (free_iff _ _).mp hS
+  have hle : (S.card : ℝ) ≤ (OAI.Erdos3.extremalNumber k N : ℝ) := by
+    exact_mod_cast OAI.Erdos3.card_le_extremalNumber hSN hs
+  exact hle.trans (hbound N hN)
+
+theorem remove_zero_reciprocal (A : Set ℕ) :
+    Family159Independent.reciprocal {n : ℕ | n ∈ A ∧ n ≠ 0} =
+      OAI.Erdos3.reciprocalTerm A := by
+  classical
+  funext n
+  by_cases hn : n = 0
+  · subst n
+    simp [Family159Independent.reciprocal, OAI.Erdos3.reciprocalTerm]
+  · by_cases ha : n ∈ A <;>
+      simp [Family159Independent.reciprocal, OAI.Erdos3.reciprocalTerm, hn, ha]
+
+theorem long_from_source_bound (A : Set ℕ) {k : ℕ}
+    (h : OAI.Erdos3.QuantitativeDensityBound k)
+    (hdiv : ¬ Summable (OAI.Erdos3.reciprocalTerm A)) :
+    OAI.Erdos3.HasAP A k := by
+  let B : Set ℕ := {n : ℕ | n ∈ A ∧ n ≠ 0}
+  have hB0 : 0 ∉ B := by simp [B]
+  have hBdiv : ¬ Summable (fun n : B => ((n.val : ℕ) : ℝ)⁻¹) := by
+    intro hs
+    have hr := (Family159Independent.reciprocal_subtype_iff B).mpr hs
+    apply hdiv
+    rw [show Family159Independent.reciprocal B = OAI.Erdos3.reciprocalTerm A
+      from remove_zero_reciprocal A] at hr
+    exact hr
+  rcases finite_count_of_source h with ⟨C, c, eta, hC, hc, he, hdense⟩
+  obtain ⟨x, d, hd, hx⟩ :=
+    Family159Independent.contains_progression_of_divergence
+      B k hB0 C c eta hC hc he hdense hBdiv
+  exact ⟨x, d, hd, fun i hi => (hx i hi).1⟩
+
+theorem reciprocal_from_source_density
+    (h : OAI.Erdos3.QuantitativeDensityTheorem) :
+    OAI.Erdos3.ReciprocalProgressionTheorem := by
+  intro A hdiv k
+  by_cases hk : 3 ≤ k
+  · exact long_from_source_bound A (h k hk) hdiv
+  · exact (long_from_source_bound A (h 3 le_rfl) hdiv).of_le (by omega)
+
+-- Named proposed integration result. Its proof DOES depend on the source
+-- density theorem; never market it as an independently proved density bound.
+theorem joined_from_upstream : OAI.Erdos3.ReciprocalProgressionTheorem :=
+  reciprocal_from_source_density OAI.Erdos3.manuscriptQuantitativeDensityTheorem
+
+#print axioms free_iff
+#print axioms finite_count_of_source
+#print axioms remove_zero_reciprocal
+#print axioms long_from_source_bound
+#print axioms reciprocal_from_source_density
+#print axioms joined_from_upstream
+end Family159JoinedAdapter

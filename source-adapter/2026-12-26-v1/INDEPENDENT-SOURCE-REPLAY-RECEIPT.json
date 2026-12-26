@@ -1,0 +1,22 @@
+{
+  "dyadic_block_controls": 10235,
+  "extra_source_pins": {
+    "independent:lean/lean-toolchain": {
+      "bytes": 30,
+      "git_blob": "faf6bd5db0c4a1bd8ade78e3d66ed7e2979b0c7b",
+      "sha256": "f4085f5f49cb07b752ed5b171651770205bbbb73ea5445f0e14db04264e8506c"
+    },
+    "upstream:lean/lake-manifest.json": {
+      "bytes": 20227,
+      "git_blob": "96a8aea368379c8c445bd622c6b98fde7659f45e",
+      "sha256": "b0848e3682e0e50761a717d4ea92a40321db8d695a22d3790b3e8b8b13814168"
+    }
+  },
+  "finite_zero_prefix_controls": 20481,
+  "independent_hypergraph_controls": 14329,
+  "predecessor_members": 28,
+  "primary_replayed": "exact",
+  "rate_controls": 300,
+  "scope": "mathematical implication only; joined Lean draft uncompiled",
+  "source_objects": 12
+}

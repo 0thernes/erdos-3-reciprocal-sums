@@ -1,0 +1,7 @@
+{
+  "dyadic_block_controls": 10235,
+  "finite_zero_prefix_controls": 20481,
+  "independent_hypergraph_controls": 14329,
+  "rate_controls": 300,
+  "scope": "mathematical implication only; joined Lean draft uncompiled"
+}

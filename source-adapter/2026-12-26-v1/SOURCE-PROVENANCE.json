@@ -1,0 +1,23 @@
+{
+  "independent": {
+    "manifest_sha256": "7f0ab552201966543657ad79707e8cf846d13ea4f8a829ac5834427f1d6fd838",
+    "members": {
+      "README.md": "fea86770a301d3042d0c83d6a4649e62ec0af11cbcb80e4a5552f99d7c3c8c25",
+      "result.json": "71d6e208ec7169585c1a27af90eeff81018816c69d88812c55df46f14398506c",
+      "review.py": "a0575271a83858c59254cbb7a0a408ec3c316d06f2103506f189dd6f5cd8b725"
+    }
+  },
+  "primary": {
+    "manifest_sha256": "04c28320fce958412108b122a5084862820b7d9e772ca381c14ebc49cfc4d574",
+    "members": {
+      "README.md": "317836389ac599fcbdd37d2d9351308606049ed89eb498c123e08e52f4cc1446",
+      "SourceAdapter.lean.draft": "703d2b558a586978c2928037488415a3ef29ae1c2fb20345565f9bc41ac63dff",
+      "paper.pdf": "a8257e5a47d4e15dbc59ef9ae493829a347b98f34d234dee01c30ecc1102fba2",
+      "paper.tex": "d898e1ab8d9eb9edae0f9ca252aefdb9ae5befd1e38c0e9c1d3a6dde7de8dae1",
+      "result.json": "d11765fc3773e436915cf4c5eb6fb343329a0254f8fdd2c18eefa69016225560",
+      "source-pins.json": "7a8ca40739e9bf3f97d5ffebaca3e0294040e75adfde40239b31f69951f06608",
+      "verify.py": "812d43f42d11a281ed25b65a64e59d4240548718e9be35b175ade0c73c7e3ac1"
+    }
+  },
+  "scope": "Reviewed mathematical source conversion; draft not elaborated or kernel checked. No new proof of density theorem. Source original receipts independently checked; private source bytes not redistributed."
+}
