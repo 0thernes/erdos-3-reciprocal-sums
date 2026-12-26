@@ -1,0 +1,101 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=.9in}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\title[Explicit harmonic tails and progression packing]{Explicit harmonic tails and congruence-restricted finite progression packing from a quantitative density theorem}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\thanks{ORCID 0009-0006-8168-9648. AI-assisted proof reconstruction, exact arithmetic and independent internal review under human direction.}
+\date{26 December 2026}
+\subjclass[2020]{11B25,11B30}
+\begin{document}
+\begin{abstract}
+We derive explicit harmonic tail and finite disjoint progression-packing bounds from a stipulated quantitative upper estimate for fixed-length progression-free subsets of the positive integers. Abel summation and a convex tangent integral give a symbolic cutoff for any tolerance, with asymptotically exact continuous and discrete density-envelope evaluation. Partition into ordinary residue classes gives detection of progressions with differences divisible by a prescribed modulus without a net factor of that modulus. This is a conditional density-to-harmonic transfer; it does not derive the density theorem or give numerical values of its existential constants.
+\end{abstract}
+\maketitle
+\section{Exact source hypothesis and evidence}
+Let $k\ge3$ be fixed, and let $r_k(N)$ denote the maximum cardinality of a subset of $\{1,\ldots,N\}$ without a $k$-term arithmetic progression of positive integer common difference. We assume the precise inequality
+\begin{equation}
+\exists C,c,\eta>0\ \ \forall N\in\mathbb N,\ N\ge3:
+\quad r_k(N)\le C N\exp[-c(\log\log N)^{1+\eta}].
+\label{hyp}
+\end{equation}
+The quantifier order and double logarithm match the actual \href{https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Model.lean}{pinned Model declaration} and \href{https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Results/Conclusions.lean}{named Conclusions theorem} of the upstream Family159 source (revision\begin{center}\texttt{3344da59991ed94f9ba711217b29c1d760badfa6}\end{center}
+). The exact original source blobs and SHA-256 pins are retained in the accompanying JSON. We do not reissue the external proof or claim independent full replay. The prior independent conditional Lean transfer at revision\begin{center}\texttt{a216fefca1eb44ed50fc2453219e821d1c2f8ab8}\end{center}
+of this repository is unchanged. Its source adapter draft remains unelaborated; the new proofs below are written mathematics, not new Lean compilation. The stronger single-logarithm manuscript estimate is not being assumed. All logarithms in this paper are natural. Fix any positive constants satisfying \eqref{hyp}; their numerical values remain unspecified.
+
+\section{Explicit harmonic tail}
+Put $a=1+\eta>1$ and $f(x)=\exp[-c(\log\log x)^a]$ for $x\ge3$.
+\begin{theorem}
+For every integer $M\ge4$, let $T=\log\log(M-1)$, $p=caT^{a-1}$. Whenever $p>1$, every $k$-AP-free set $A$ of positive integers satisfies
+\[
+  \sum_{n\in A,\ n\ge M}\frac1n\le
+  B(M):=\frac{C\exp(T-cT^a)}{p-1}.
+\]
+The result applies to infinite or finite sets, without assuming convergence of the reciprocal series. The bound decreases with $M$ throughout this domain.
+\end{theorem}
+\begin{proof}
+Write $A(n)=|A\cap[1,n]|$. For $L\ge M$, Abel summation gives
+\[
+ \sum_{n=M}^L\frac{1_A(n)}n
+   =\frac{A(L)}L-\frac{A(M-1)}M+
+      \sum_{n=M}^{L-1}\frac{A(n)}{n(n+1)}.
+\]
+All prefixes remain AP-free, so \eqref{hyp} applies. The first term tends to zero and the second is nonpositive. As the partial sums increase, taking their limit bounds the left side by $C\sum_{n\ge M}f(n)/(n+1)$, even before convergence is known. On $[n-1,n]$, monotonicity of $f$ and $1/x$ gives $f(x)/x\ge f(n)/(n+1)$. Therefore the sum is at most
+\[
+ C\int_{M-1}^{\infty} f(x)\frac{dx}{x}
+       =C\int_T^\infty e^{t-ct^a}\,dt.
+\]
+Convexity gives $ct^a\ge cT^a+p(t-T)$; integrating this tangent majorant proves the asserted expression. Its logarithmic derivative in $T$ is $1-p-p'/(p-1)<0$, proving monotonicity.
+\end{proof}
+\paragraph{Tolerance cutoff.}
+For $\varepsilon>0$, choose any $\vartheta>1$ and set
+\[
+ T_0=\max\left\{1,(\vartheta/c)^{1/\eta},
+   \frac{\log(C/((a\vartheta-1)\varepsilon))}{\vartheta-1}\right\}.
+\]
+Every integer $M\ge1+\lceil\exp(\exp(T_0))\rceil$ then satisfies $B(M)\le\varepsilon$: $cT^\eta\ge\vartheta$ implies $p\ge a\vartheta>1$ and $T-cT^a\le-(\vartheta-1)T$. The cutoff is explicit in the existential source constants, not a numerical instantiation or an eventuality witness derived computationally.
+
+\section{Sharpness of the envelope, not extremizers}
+Write $s=caT^{a-1}-1$, positive for sufficiently large $T$. With $t=T+u/s$, the ratio of the exact transformed integral to $\exp(T-cT^a)/s$ is
+\[
+ \int_0^\infty e^{-u}
+ \exp\{-c[(T+u/s)^a-T^a-aT^{a-1}u/s]\}\,du.
+\]
+The bracket is nonnegative by convexity. For fixed $u$, Taylor's theorem bounds it by a constant times $T^{a-2}(u/s)^2=O(T^{-a})$, valid also when $1<a<2$ because the Taylor interval is $[T,T+u/s]$. Dominated convergence by $e^{-u}$ proves the ratio tends to 1.
+
+For the discrete envelope, the integral on $[n,n+1]$ is at most $f(n)/n$; hence
+\[
+ \frac{M}{M+1}\int_M^\infty f(x)\frac{dx}{x}
+ \le\sum_{n\ge M}\frac{f(n)}{n+1}
+ \le \int_{M-1}^\infty f(x)\frac{dx}{x}.
+\]
+The gap between the two integrals is at most $f(M-1)/(M-1)$. Its ratio to the tangent bound without $C$ is at most
+$s/((M-1)\log(M-1))\to0$. Both envelopes are therefore asymptotic to the tangent expression. This does not assert that any progression-free set meets the density envelope asymptotically or that its constants are best possible.
+
+\section{Congruence-step finite detection and packing}
+\begin{theorem}
+Fix a positive integer $q$, integers $M\ge4q+1$, $L\ge M$, and finite $A\subseteq[M,L]$. Put $J=\lceil M/q\rceil-1$, and suppose the tangent condition for $B(J)$ holds. Write $H=\sum_{n\in A}1/n$. If $A$ contains no $k$-AP whose positive difference is divisible by $q$, then $H\le B(J)$. Moreover every maximal pairwise vertex-disjoint collection of such progressions has size $P$ satisfying
+\[
+ P\ge\max\left(0,
+  \left\lceil\frac{H-B(J)}{w(M,q,k)}\right\rceil\right),\qquad
+ w(M,q,k)=\sum_{i=0}^{k-1}\frac1{M+iq}.
+\]
+\end{theorem}
+\begin{proof}
+Represent $n=a+qj$ uniquely with $a\in\{1,\ldots,q\}$. Then $j\ge J_a=\lceil(M-a)/q\rceil\ge J\ge4$. Each positive-step progression with difference divisible by $q$ belongs to a residue class and corresponds to an ordinary positive-step progression of its quotient set $A_a$, and conversely. If none exists, each $A_a$ is AP-free. Since $1/(a+qj)\le1/(qj)$, Theorem 1 yields class weight at most $B(J_a)/q\le B(J)/q$. Summing at most $q$ classes cancels the factor exactly; no uniformity across residues is required. For only $b$ occupied classes the bound improves to $b B(J)/q$, or to their summed individual bounds.
+
+Each eligible progression has start at least $M$ and positive difference at least $q$, so its harmonic weight is at most $w(M,q,k)$. Remove a maximal disjoint collection. Its remainder contains no eligible progression (otherwise append one), thus has harmonic weight at most $B(J)$. Adding the disjoint weights yields $H\le P w+B(J)$ and the rounding follows. This holds for every maximal collection, including those found greedily, not just a maximum-cardinality one.
+\end{proof}
+In an infinite divergent positive-integer set, any specified finite harmonic threshold can be reached on a finite prefix of the tail, and deleting finitely many points preserves divergence. Thus any prescribed finite number of disjoint congruence-step progressions is forced on some finite interval. No universal effective $L$ solely from $k,q$ is asserted without data about the set.
+
+\section{Verification architecture and sources}
+The exact primary arithmetic enumerates all subsets of a small interval, Abel identities, quotient AP equivalence, packing weight and integral-cell inequalities. Independent checks additionally enumerate every maximal collection on finite test sets, not only greedy output, and recheck exact quotient cutoffs and source pins. Both replay from the public package against sealed receipts, with no network fetch or private source checkout. The analytic proof does not rely on these finite controls. Independent internal review verified the precise quantifiers, Abel boundary, tangent integral, asymptotic sandwich, quotient factor and packing argument. There is no numerical source constant, independently derived new density bound, new Lean proof, verified independent upstream replay or priority claim.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{openai} OpenAI, Family159, pinned source revision 3344da59991ed94f9ba711217b29c1d760badfa6 (2026), \emph{OAI.Combinatorics.Progressions.Model} and \emph{Results.Conclusions}, named quantitative density theorem; immutable source links above.
+\bibitem{donahue} A. S. Donahue, \emph{Erdos Problem \#3: reciprocal sums and quantitative source-to-theorem reconstruction}, revision a216fefca1eb44ed50fc2453219e821d1c2f8ab8 (2026), \href{https://github.com/0thernes/erdos-3-reciprocal-sums/tree/a216fefca1eb44ed50fc2453219e821d1c2f8ab8}{conditional transfer and source adapter}.
+\end{thebibliography}
+\end{document}

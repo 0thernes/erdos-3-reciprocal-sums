@@ -6,7 +6,7 @@ authors:
     given-names: "Alexander Stephen"
     orcid: "https://orcid.org/0009-0006-8168-9648"
     affiliation: "Independent Researcher, Spokane, Washington"
-abstract: "Exposition of the classical Erdős Problem #3 reciprocal-summability equivalence, finite harmonic comparison, local periodic density reformulation, and an independent Lean proof of a conditional density-to-progression implication. The density premise is not proved. AI-assisted research; not externally peer reviewed."
+abstract: "Exposition of the classical Erdős Problem #3 reciprocal-summability equivalence, finite harmonic comparison, local periodic density reformulation, and an independent Lean proof of a conditional density-to-progression implication. The density premise is not proved. An additive reviewed written proof gives explicit symbolic harmonic tails and finite congruence-step progression packing from the named density hypothesis; no new Lean or numeric constants. AI-assisted research; not externally peer reviewed."
 repository-code: "https://github.com/0thernes/erdos-3-reciprocal-sums"
 keywords:
   - "Erdős Problem #3"

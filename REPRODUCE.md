@@ -13,3 +13,6 @@ The fresh check is resource intensive. It compiles Bridge, LogDecay and Progress
 Build the manuscript separately from its TeX source with a standard AMS-LaTeX installation (e.g. tectonic paper/reciprocal-density.tex). The included PDF and original receipt manifests are byte-bound. Rebuilding PDF may change metadata and therefore its hash.
 
 The source adapter's portable mathematical subset is verified by the root script and can be run separately with `python -B source-adapter/2026-12-26-v1/verify.py`. It checks exact bytes and finite arithmetic only. The `SourceAdapter.lean.draft` is deliberately uncompiled and outside the official Lean module directory.
+
+## Quantitative harmonic-tail development
+Run `python -B quantitative-harmonic-tail/2026-12-26-v1/verify.py` for both portable exact arithmetic replays and byte-manifest verification. The root check now includes it. This is a reviewed written conditional transfer; no source checkout, network or Lean compilation occurs here.

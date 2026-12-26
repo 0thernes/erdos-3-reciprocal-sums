@@ -25,6 +25,7 @@ def main():
                                      cwd=p, text=True)
     assert json.loads(result) == json.loads((p/"result.json").read_text())
     subprocess.run([sys.executable, "-B", str(ROOT/"source-adapter/2026-12-26-v1/verify.py")], check=True)
+    subprocess.run([sys.executable, "-B", str(ROOT/"quantitative-harmonic-tail/2026-12-26-v1/verify.py")], check=True)
     print(f"PASS: {total} byte-manifest entries and exact finite replay")
 if __name__ == "__main__":
     main()

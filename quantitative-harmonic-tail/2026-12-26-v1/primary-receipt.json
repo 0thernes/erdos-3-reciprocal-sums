@@ -1,0 +1,7 @@
+{
+  "abel_equalities": 45056,
+  "modular_AP_equivalences": 32768,
+  "greedy_weight_controls": 32768,
+  "monotone_integral_cell_controls": 6160,
+  "scope": "finite exact controls; analytic tail formula and conditional source transfer proved separately"
+}

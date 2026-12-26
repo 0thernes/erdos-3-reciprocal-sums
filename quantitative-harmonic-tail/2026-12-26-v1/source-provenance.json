@@ -1,0 +1,36 @@
+{
+  "primary": {
+    "manifest_sha256": "4c6cfe1238e5fe039928a518e5582e6ad14069cdee070e468e8c044b3f06bbf2",
+    "members": {
+      "README.md": "116cbd405efc4599d2733513c0af1c43b0564cc1de6f770bc7b5f1ab678413ba",
+      "replay.json": "c5a41b10f1be0bb3002d1e0220cb5f0bd5ca5e6ec8893b2cd65a107ece10744c",
+      "verify.py": "4bf182b93fe3f8b518fe7ab5c9159360c6299e41d50216a27829b195c61ff4b9"
+    }
+  },
+  "independent": {
+    "manifest_sha256": "76cc64f81843d88381ea0f16e8ac7cff2b991d0d695b945872d5139387f77ac4",
+    "members": {
+      "pins.json": "85e8fc6a7211b3e048c12b505a5dd4bda4eed94d6c0cd311c2026e05226ba3b7",
+      "README.md": "0bf6303c43649ca8b8a74ae801a69d04d518b0902d60b5c8af86124c21ed9284",
+      "result.json": "c02d95e74459eab10acf4eb13371d1be7b35496ccb1440ce9e0a4ad9170e1921",
+      "verify.py": "c60b78b70930a3a8bbfaf075b29b5cfc1759b4e40da0f65b29711ceda61686ee"
+    }
+  },
+  "editorial": {
+    "verify-primary.py": "Remove write of historical receipt and use JSON stdout, same arithmetic.",
+    "verify-independent.py": "Remove private source path/manifest traversal and producer replay call; public wrapper checks retained pin/receipt hashes and replays both independently. Same exact arithmetic.",
+    "paper.tex": "New academic typesetting of the vetted mathematical proof with source attribution, conditional theorem and proof-status boundary.",
+    "omitted": "No protected upstream Lean sources, third-party manuscript or private filesystem paths."
+  },
+  "public_sha256": {
+    "PRIMARY-PROOF.md": "116cbd405efc4599d2733513c0af1c43b0564cc1de6f770bc7b5f1ab678413ba",
+    "INDEPENDENT-REVIEW.md": "0bf6303c43649ca8b8a74ae801a69d04d518b0902d60b5c8af86124c21ed9284",
+    "primary-receipt.json": "c5a41b10f1be0bb3002d1e0220cb5f0bd5ca5e6ec8893b2cd65a107ece10744c",
+    "independent-receipt.json": "c02d95e74459eab10acf4eb13371d1be7b35496ccb1440ce9e0a4ad9170e1921",
+    "source-pins.json": "85e8fc6a7211b3e048c12b505a5dd4bda4eed94d6c0cd311c2026e05226ba3b7",
+    "verify-primary.py": "874c51c32572ec949fb9e39d3c8814d062c7bf6eb8d492cd2b60bc4d26ccff33",
+    "verify-independent.py": "ba7d18f314a0f8bd0d7fee68eb9fb1f2f52ae7b90084bff397aefe5e204c4987",
+    "paper.tex": "1cd593546fe66005b570dea73a72c67acf929c1a62ac35fb55125aa6594dbfbb",
+    "paper.pdf": "141b3412fd2b0adf71ec16ff598f576e93174b6b81d3bf035c76333e364729a3"
+  }
+}

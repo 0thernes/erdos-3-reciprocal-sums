@@ -2,7 +2,7 @@
   "title": "Erdos Problem #3: reciprocal sums and quantitative source-to-theorem reconstruction",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "Versioned mathematical research companion for Erdos Problem #3: classical reciprocal-summability equivalence, finite harmonic comparison and periodic density; original independently kernel-checked conditional Lean 4 bridge; reviewed quantitative outer and inner theorem reconstructions from explicit pinned source contracts; academic exposition, claim/disproof/errata ledger and reproducibility evidence. The deep density-generating contracts are not independently established here. AI-assisted under human direction; not externally peer reviewed.",
+  "description": "Versioned mathematical research companion for Erdos Problem #3: classical reciprocal-summability equivalence, finite harmonic comparison and periodic density; original independently kernel-checked conditional Lean 4 bridge; reviewed quantitative outer and inner theorem reconstructions from explicit pinned source contracts; academic exposition, claim/disproof/errata ledger and reproducibility evidence. The deep density-generating contracts are not independently established here. AI-assisted under human direction; not externally peer reviewed. An additive reviewed conditional harmonic-tail and finite congruence-step disjoint packing proof gives symbolic tolerance cutoff and continuous/discrete envelope equivalence, not extremizers. No numeric constants, new density theorem or Lean replay.",
   "creators": [
     {
       "name": "Donahue, Alexander Stephen",
@@ -11,7 +11,7 @@
     }
   ],
   "keywords": [
-    "Erdős Problem #3",
+    "Erd\u0151s Problem #3",
     "additive combinatorics",
     "reciprocal sums",
     "arithmetic progressions",

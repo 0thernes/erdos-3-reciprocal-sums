@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "primary_members": 3,
+  "upstream_source_blobs": 2,
+  "own_source_blobs": 3,
+  "primary_replay": {
+    "abel_equalities": 45056,
+    "modular_AP_equivalences": 32768,
+    "greedy_weight_controls": 32768,
+    "monotone_integral_cell_controls": 6160,
+    "scope": "finite exact controls; analytic tail formula and conditional source transfer proved separately"
+  },
+  "alternate_abel": 46080,
+  "exact_quotient_cutoffs": 8576,
+  "quotient_weight_controls": 366080,
+  "finite_set_pack_cases": 4096,
+  "every_maximal_packing_controls": 5007,
+  "direct_quotient_ap_equivalence": 4096,
+  "alternate_integral_cells": 3430,
+  "scope": "mathematical PASS conditional on exact named density bound; explicit symbolic constants, continuous/discrete envelope equivalence not extremizers; no upstream replay or numeric source constants/Lean"
+}
