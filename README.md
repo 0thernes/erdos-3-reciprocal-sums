@@ -22,6 +22,10 @@ then any positive-integer set with divergent reciprocal sum contains a proper $k
 
 The known reciprocal-sum equivalence is attributed to Green–Tao's citation of Tao–Vu Exercise 10.0.6. Erdős #142 and Tao 4c concern finer asymptotics of $r_3(N)$; M03 (upper bounds on $r_4$) and the general fixed-$k$ density estimates are distinct. A lower bound construction for $r_3$, or even an isolated improving decimal coefficient, does not prove reciprocal convergence. OpenAI release item 160 concerns van der Waerden numbers and is not Erdős #160.
 
+## Additive quantitative synthesis (v2)
+
+The [reviewed source-to-theorem companion](quantitative-synthesis/2026-12-26-v2/README.md) includes an outer 16-page mathematical exposition and a linked 5-page inner-passage appendix, exact dependency locators and separate source-hash replays. It derives the density theorem scale from explicit deep upstream contracts and proves independent outer and inner adapters. It does not establish those deep contracts independently, reproduce the complete source kernel proof or change the status of the original conditional Lean transfer.
+
 ## Contribution and citation
 
 Alexander S. Donahue ([ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648)) directed this research. AI assistants (ChatGPT/Dot collaborative research agents) contributed to proof reconstruction, drafting, Lean implementations, independent internal checks and repository preparation under human direction. Primary-source antecedents are credited explicitly; internal machine and AI review do not constitute external peer review, endorsement or a mathematical priority claim. Cite an exact Git revision using [CITATION.cff](CITATION.cff). The [Zenodo metadata](.zenodo.json) is prepared for a possible future deposit; no DOI or license is asserted here.

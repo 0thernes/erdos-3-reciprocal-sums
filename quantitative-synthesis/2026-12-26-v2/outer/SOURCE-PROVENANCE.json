@@ -1,0 +1,69 @@
+{
+  "source_manifest_sha256": "9127f15ff09647c47aea3d1e149c00f9ba35211b93c7da1e601d63cfc5aa42a5",
+  "members": [
+    {
+      "path": "bind-contracts.py",
+      "original_path": "bind-contracts.py",
+      "original_sha256": "030d20b2872330e054a75e67b64d626bb7c70509760d7d9511d22ccc420051f2",
+      "public_sha256": "416d266837e9a79925f1b3ba0b2c081819f7c26c12152e59a4e2b7cdaaf726e3",
+      "change": "LF/EOF normalization"
+    },
+    {
+      "path": "build.log",
+      "original_path": "build.log",
+      "original_sha256": "3e30638ec6c512d7ef1e605ea00422c380cdb299e257789397432967a5fbea4a",
+      "public_sha256": "1df50f3a9cd1010b3c5e13c14c1b65f712994d390a45d40891b6865fd6ac84f1",
+      "change": "revised after independent internal mathematical review: explicit p/n0 and integer scales, removal normalization; rebuild PDF and QA"
+    },
+    {
+      "path": "Full-Quantitative-Synthesis.pdf",
+      "original_path": "Full-Quantitative-Synthesis.pdf",
+      "original_sha256": "5045ae8c694ecfca25fc936817d20b3fb48c9560aa7216ab388c627fbb7697f5",
+      "public_sha256": "f2995dec0ee2be6554ed1dbeee28d51ef1a7640d6280e7fee8fdd0757b8ee3ec",
+      "change": "revised after independent internal mathematical review: explicit p/n0 and integer scales, removal normalization; rebuild PDF and QA"
+    },
+    {
+      "path": "Full-Quantitative-Synthesis.tex",
+      "original_path": "Full-Quantitative-Synthesis.tex",
+      "original_sha256": "a69868bcea672b0a66813d9885e0c5e0963646882b74acf829c280bc5988e493",
+      "public_sha256": "a476ede10259500bdc8cbc7600522128147237993f535fd4b58313c77f644f7d",
+      "change": "revised after independent internal mathematical review: explicit p/n0 and integer scales, removal normalization; rebuild PDF and QA"
+    },
+    {
+      "path": "INDEPENDENT-SOURCE-REPLAY.json",
+      "original_path": "INDEPENDENT-SOURCE-REPLAY.json",
+      "original_sha256": "9663ac108aac136d769ad9d1cad7524e8f0807bc325c3cdbb645b9250b6897f0",
+      "public_sha256": "9663ac108aac136d769ad9d1cad7524e8f0807bc325c3cdbb645b9250b6897f0",
+      "change": "byte-identical"
+    },
+    {
+      "path": "PDF-QA.json",
+      "original_path": "PDF-QA.json",
+      "original_sha256": "a4a8ed13cbed2ccad8dc898c556da85d635f09f8d5e943169e1be3f8f17cb0a2",
+      "public_sha256": "13af1d340dc7a20576596b34f8179272ecf0d1450fe3cc072ec8d2098216d6fe",
+      "change": "revised after independent internal mathematical review: explicit p/n0 and integer scales, removal normalization; rebuild PDF and QA"
+    },
+    {
+      "path": "SOURCE-NOTES.md",
+      "original_path": "README.md",
+      "original_sha256": "e6239e97c2df5cbdd7324de0bafe3440002076963971e6bd768958884a2f344c",
+      "public_sha256": "274554a1d9992e28154c131212f99b61d505615199de57bb6514d1f78bbdc633",
+      "change": "LF/EOF normalization"
+    },
+    {
+      "path": "replay-source-contracts.py",
+      "original_path": "replay-source-contracts.py",
+      "original_sha256": "5de4c4032bbfdd65496de7cee59b88ddc73ca52567791d4eb8a0343e595a864c",
+      "public_sha256": "f622e9484b217cd60571197fbfd21662fe9feb6d88599d9ba70237840632e376",
+      "change": "LF/EOF normalization"
+    },
+    {
+      "path": "source-contracts.json",
+      "original_path": "source-contracts.json",
+      "original_sha256": "ed8383b8bdf249af5e959bfcb1face847e8c9413b96ebe35066551e2a05f5cdc",
+      "public_sha256": "ed8383b8bdf249af5e959bfcb1face847e8c9413b96ebe35066551e2a05f5cdc",
+      "change": "byte-identical"
+    }
+  ],
+  "scope": "Independent internal mathematical review passed after three explicit scope corrections; no independent external peer review or complete upstream proof replay."
+}

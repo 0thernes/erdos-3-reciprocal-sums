@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "return_recurrence_checks": 3600,
+  "layer_image_checks": 9,
+  "product_layer_target_controls": 513,
+  "negative_cases": 6,
+  "scope": "Exact illustrative finite linear controls and rational return recurrence, not full nilmanifold terminal proof"
+}

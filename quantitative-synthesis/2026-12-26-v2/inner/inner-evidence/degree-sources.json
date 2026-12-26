@@ -1,0 +1,69 @@
+{
+  "pin": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "files": {
+    "Polynomial/CandidateNestedDegreeNetSchedule.lean": {
+      "blob": "963b10cf382c93c7af9f918d527e0d7a9e99358c",
+      "sha256": "37539d336ca362ee569a9ccd7055f00488e5b15329dc7cbed427ced5b653b574",
+      "anchors": {
+        "candidateDegreeReturnBudget": 10,
+        "candidateDegreeReturnBudget_succ": 17,
+        "candidateDegreeReturnBudget_bounds_sequence": 52
+      }
+    },
+    "Polynomial/AllocatedNestedDegreeInduction.lean": {
+      "blob": "49b99d27a5b001cba6eb6a8c1b22964c3d507a53",
+      "sha256": "e3beeabcfc9eaf3ef7c3c5e651283d4d973a99e418b3f6d3cefa312edc09504b",
+      "anchors": {
+        "degreeGlobalizationAt_nested_suffix": 352,
+        "degreeGlobalizationAt_nested": 405
+      }
+    },
+    "Polynomial/AllocatedNestedSourceDegreeGlobalization.lean": {
+      "blob": "d4f3a0e411b3fc43cbe7cdf4437d2ae827d4d0ed",
+      "sha256": "3c677490174409e26caf7806319d01aca7039c445554d738780025abe1a4715c",
+      "anchors": {
+        "exists_degreeGlobalizationAt_source_successor": 12,
+        "exists_degreeGlobalizationAt_of_nested_source_profiles": 69
+      }
+    },
+    "Estimates/AllocatedExternalCandidatePreparedPhysicalConclusion.lean": {
+      "blob": "a08e60ab3953f984c030a1da215b1c185497491e",
+      "sha256": "bdabffda245641c6978d83d47ff6d0745c2fab57fe11e5cb8b4812822782f276",
+      "anchors": {
+        "exists_primitiveFrontQuotient_canonical_physical_terminal": 560,
+        "AllocatedExternalCandidateProblem.PrimitiveFrontQuotientData.conclusion_of_canonicalPhysicalTerminal": 698,
+        "conclusion_of_actualNativeQuotient": 68
+      }
+    },
+    "Estimates/NativeOptionPivotQuotientStrong.lean": {
+      "blob": "b8e49e3aac42f93b07307ed6d489c5dbfb160ec9",
+      "sha256": "a3a53b41976167516d77613dd727475d93cbbccaadb67fc3b60cf24002576741",
+      "anchors": {
+        "optionNativePivotQuotientMarkedMap_layer_surjective": 463,
+        "optionNativePivotQuotientMarkedMap_surjective": 493,
+        "optionNativePivotQuotientMarkedMap_layer_map": 506
+      }
+    },
+    "Geometry/AllocatedExternalCandidateSpatialNativePhysicalConclusion.lean": {
+      "blob": "98ccc1f7a27261098db1cee56ef886a5a86b8c7c",
+      "sha256": "553216b34a0d22dcecd0ce89ef84a5064b5384d0d68958a7a6b1c7c3e467d33d",
+      "anchors": {
+        "conclusion_of_actualAdaptedPivotQuotientLongPhysicalTerminal": 100
+      }
+    },
+    "Geometry/AllocatedExternalCandidateSpatialNativeOrdinaryTerminal.lean": {
+      "blob": "4a1f999fe487a9c60cf7dcddbb40a4e5b1a054a7",
+      "sha256": "239410bde27726b9ec41f1d1e780e167b1f5da1d607dabfc691b7655e8e59e06",
+      "anchors": {
+        "ordinaryData_of_actualAdaptedPivotQuotientLongPhysicalTerminal": 694
+      }
+    },
+    "Geometry/AllocatedExternalCandidateSpatialNativeAdaptedConclusion.lean": {
+      "blob": "70aaf627be7ecb78e52bc20f7c55066090ac0f8b",
+      "sha256": "f9b34e3ffeff6856f4c4f532c8ffe73bd90fa77ca13cfc147a99bc212290fc6e",
+      "anchors": {
+        "conclusion_of_actualSourceAdaptedOptionQuotient": 275
+      }
+    }
+  }
+}

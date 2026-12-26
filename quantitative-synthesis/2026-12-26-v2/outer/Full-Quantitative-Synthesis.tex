@@ -1,0 +1,493 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,longtable,array}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\title{Family 159: source-to-theorem quantitative density synthesis\\ Exact outer proof, resource constants, and remaining inner obligations}
+\author{Independent research audit for the 0thernes project}
+\date{26 December 2026}
+\begin{document}\sloppy
+\maketitle
+\begin{abstract}
+We reconstruct the actual quantitative theorem declared in the pinned Family 159 Lean source, not merely its reciprocal-summability consequence. We give a detailed mathematical proof of the outer reduction from explicitly stated structural contracts: absolute scored CRT seed, zero-stage scalar passage, positive-stage prepared passage, quantitative polynomial-patch reset, and fixed-density termination. The proof includes finite-coordinate and affine-slice transport, noncircular power selection, gain amplification, explicit sufficient parameter thresholds, exact log-log loss payment, descent and inversion to an all-$N$ density upper bound. An independent source-contract ledger binds the named declarations to immutable source hashes. The deep geometric and harmonic contracts are named source theorem claims, not independently reproved here; the full exact source kernel replay is pending. The manuscript's stronger single-log result and the named Lean double-log result are not conflated.
+\end{abstract}
+\tableofcontents
+
+\section{Target and interpretation}
+
+Fix $k\ge3$, $s=k-2$. Write $r_k(N)$ for the maximum number of points in $[1,N]\cap\mathbb Z$ containing no positive-step arithmetic progression of length $k$. Translating gives the identical maximum in $[0,N)\cap\mathbb Z$. The named Lean definition \texttt{Quantitative\allowbreak{}Density\allowbreak{}Bound k} asks for positive $C,c,\eta$ such that
+\begin{equation}
+ r_k(N)\le C N\exp\bigl(-c(\log\log N)^{1+\eta}\bigr)
+ \quad (N\ge3).\label{target}
+\end{equation}
+This is strictly different from a bound with $(\log N)^\epsilon$ in the exponent. Both imply convergent reciprocal sums for $k$-AP-free sets. Only \eqref{target} is the quantitative target of the actual named source theorem.
+
+The source pin is \href{https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6}{3344da59991ed94f9ba711217b29c1d760badfa6}, Lean 4.34.1 and Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612. The companion ledger covers 35 exact source files and 112 declaration anchors within the 4,136-module target closure. We separate independently proved elementary deductions from structural theorem contracts whose source implementations are located but whose complete inner proofs have not been reconstructed or kernel-verified in this audit.
+
+\section{Precise structural interfaces}
+
+\subsection{Boxes, scored patches, and residue slices}
+For a nonempty finite coordinate set $X$ and side lengths $N_i$, write
+$B_N=\prod_i[0,N_i)\cap\mathbb Z^X$. A function $f:B_N\to[0,1]$ is admissible if its nonzero support contains no nonconstant $k$-term vector progression. A polynomial patch $A$ of degree at most $s$ and rank $d$ is the source's weighted polynomial system with a bounded Lipschitz kernel, taking values in $[0,1]$. Its weight labels belong to $\{1,\ldots,s\}$; define
+\[
+ c(A)=d+\log(1+\operatorname{Lip}(A)),\qquad
+ w(A)=\#\{\text{distinct weight labels}\}.
+\]
+In the source, the Lipschitz parameter refers to the kernel, not the whole polynomial composition. We use that meaning throughout. In particular $d\le c(A)$, $w(A)\le s$, and $w(A)=0$ iff $d=0$. The scored quantity at threshold $a$ is $\E_{x\in B_N}(f(x)-a)A(x)$.
+
+Let a residue slice $(q,b,M)$ have common positive step $q$, coordinates $b_i+q y_i$ with $0\le y_i<M_i$, all inside $B_N$. Define its conclusion $\mathsf S(N,f,\lambda,D,u)$ to mean there exist such a slice and a new degree-$s$ patch $P$ for which
+\begin{gather}
+ M_i\ge e^{-u}N_i,\quad \operatorname{rank}(P)\le D,\quad c(P)\le u,\quad
+ \E_{y\in B_M}(f(b+qy)-\lambda)P(y)\ge e^{-u}.\label{slice}
+\end{gather}
+This is the source's \texttt{Relative\allowbreak{}Patch\allowbreak{}Slice\allowbreak{}Conclusion}. A positive score is an actual real expectation; an unweighted density increment must not be inferred from it alone.
+
+\begin{lemma}[Transport and monotonicity]
+The conclusion \eqref{slice} is monotone in $D,u$; it is preserved when its nonnegative target $\lambda$ is lowered. Composing slices of costs $u,v\ge0$ gives a slice conclusion with cost $u+v$. Pullback along the affine common-step map preserves admissibility, including integer-vector AP-freeness.
+\end{lemma}
+\begin{proof}
+Larger cost gives weaker size and score lower bounds and a weaker complexity cap. Lowering the target increases every score summand because $P\ge0$. For composition, the new coordinate map is $b+q(c+r z)$, with common step $qr>0$; lengths are at least $e^{-v}M_i\ge e^{-(u+v)}N_i$. The final score is identical after substitution and at least $e^{-v}\ge e^{-(u+v)}$. Any nonconstant progression in the pullback support has nonzero integer difference vector $h$; its image has nonzero difference vector $qh$ and lies in the original support. Thus it is impossible. Reindexing coordinates via a finite bijection preserves all these statements and normalized finite averages.
+\end{proof}
+
+\subsection{Absolute native rule and the relative rule}
+The dimension $n_0$ is a fixed positive integer for each $s$ (the source uses \texttt{scalar\allowbreak{}Native\allowbreak{}Dimension s}). The native absolute rule
+\[
+ \mathsf A(p,a,\lambda,D)
+\]
+asserts that every admissible native integer box of $n_0$ coordinates, with pairwise distinct prime sides satisfying $N_i\le2^{n_0+1}N_j$ and $N_i\ge e^p$, whose mean is at least $a$, has the slice conclusion $\mathsf S(N,f,\lambda,D,p)$.
+
+For discount $0<\delta\le1/2$, stage $m\le s$, and integer power $E\ge2$, define $\mathsf R(m,E)$ to assert the following. For every $p\ge2$, $e^{-p}\le a\le\lambda\le1$, and every $D_0$ such that the native rule $\mathsf A(p,a,\lambda,D_0)$ holds, take any admissible finite-coordinate box, $1\le |X|\le p$ and $N_i\ge\exp((p+2)^E)$. Suppose a degree-$s$ patch $A$ satisfies
+\[
+ c(A)\le p,\quad w(A)\le m,\quad
+ \E(f-a)A\ge e^{-p}.
+\]
+Then there is a slice conclusion
+\begin{equation}
+ \mathsf S\bigl(N,f,(1-\delta)^{m+1}\lambda,D_0+s d,(p+2)^E\bigr).
+ \label{relative}
+\end{equation}
+This is precisely the quantifier pattern of \texttt{Relative\allowbreak{}Patch\allowbreak{}Power\allowbreak{}Induction\allowbreak{}Rule}; $\lambda$ is the native threshold, not necessarily the current mean of $f$. The rule is required uniformly over admissible $p,a,\lambda,D_0,N,f,A$; no existential choice of a favorable input is allowed.
+
+\subsection{Deep source contracts}
+The remaining inner proof obligations in this exposition are the following source claims. Their statements are not new axioms inserted into Lean; they are theorem interfaces in the pinned source. They are explicit hypotheses of the independent mathematical reconstruction until their inner proofs are independently established.
+
+\begin{description}
+\item[Seed (CRT scored patch).] For fixed $k,n_0$, there exist integer $C\ge2$ and $\xi>0$ such that for each $p\ge2$ and density target $a\ge e^{-p}$, the absolute rule
+\begin{equation}
+ \mathsf A\bigl((p+2)^{C+1},a,(1+\xi)a,\lfloor(p+2)^C\rfloor\bigr)
+ \label{seed}
+\end{equation}
+holds. The proof family is \texttt{Absolute\allowbreak{}CRTPolynomial\allowbreak{}Patch}, \texttt{Productive\allowbreak{}Absolute\allowbreak{}CRTPatches} and the identity-slice adapter in \texttt{Relative\allowbreak{}Patch\allowbreak{}Positive\allowbreak{}Power\allowbreak{}Induction}. It includes a productive CRT window, quantitative scored-window conversion, and degree/complexity budget.
+\item[Zero stage.] For all $s$ and $0<\delta\le1/2$, some $E_0\ge2$ satisfies $\mathsf R(0,E_0)$ on finite coordinates. The source's scalar base theorem invokes a canonical empty-layer initialization, nested degree globalization, scalar allowance and late prime/common-side geometry.
+\item[Positive passage.] Given $\mathsf R(m,E_m)$, $m<s$, there is an exponent $E_+$, uniform before any input, giving \eqref{relative} at stage $m+1$ for positive rank. The source first proves a prepared version with explicit rank, precision, geometry, and extraction bounds, then supplies the preparation reduction. Its exact noncircular order is discussed below.
+\item[Primitive polynomial reset.] For each $s$ there are $C_R\ge1$, integer $P\ge1$ such that for any one-coordinate patch of rank $d$, $f\in[0,1]$ on $[0,M)$, $b\in[0,1]$, scored surplus at least $\sigma>0$, and positive integer $T$,
+\begin{equation}
+ C_R(d+1)(\operatorname{Lip}+1)\le \sigma T,
+ \quad T^{P(d+1)^{2s^2}}\le M
+ \label{resetprimitive}
+\end{equation}
+imply a positive-step progression of length at least $T$ with average $f>b$. The source proof is in \texttt{Polynomial\allowbreak{}Patch\allowbreak{}Density\allowbreak{}Increment} and \texttt{Polynomial\allowbreak{}Product\allowbreak{}Reset}.
+\item[Terminal.] For each fixed $k$ and positive density threshold $\theta$, every sufficiently long interval containing a subset of density at least $\theta$ contains a $k$-AP. This is the usual fixed-density Szemerédi statement; the source includes its own \texttt{fixed\_\allowbreak{}density\_\allowbreak{}has\allowbreak{}AP} proof family. We use the established theorem mathematically and do not claim its particular Lean implementation replayed.
+\end{description}
+
+\section{From inner interfaces to uniform relative lifting}
+\subsection{CRT seed adapter}
+The source seed is obtained from an even more primitive scored CRT-window result: on a product of prime cyclic groups with injective moduli $N_i$, the actual mean $\alpha>0$ has $\log(1/\alpha)\le p$ and the support of residue representatives is AP-free. A converted patch has
+\[
+ d+\log(2+L)\le(p+2)^C,\quad
+ \E(f-(1+\xi)\alpha)A\ge e^{-(p+2)^C}.
+\]
+Since $\alpha\ge a\ge e^{-p}$, lowering the target to $(1+\xi)a$ preserves surplus. A positive score forces this target below one. Identifying residues by their unique representatives preserves the mean and support. The identity slice $q=1$ preserves every side. Let $x=(p+2)^C$ and $u=(p+2)^{C+1}$; $u\ge x$ and $d\le\lfloor x\rfloor$. Hence it gives \eqref{seed}. The part still requiring inner verification is construction of the productive absolute scored window and its polynomial patch, not the identity-slice adapter.
+
+\subsection{Zero-stage source obligations}
+If $w(A)=0$, then $d=0$, so a positive score in the constant kernel implies an unweighted mean at least $a$. The source does not simply infer the native-box conclusion on arbitrary coordinates from this mean. Instead its scalar-base path creates a canonical empty-layer sampler and realizes suitable distinct native primes in a common side. It uses the following finite exponent ordering:
+\[
+ U=\max(U_{\rm prime},U_{\rm source}).
+\]
+First choose initialization bounds $C_{\rm shape},C_{\rm input}$ and a scalar passage tuple of exponents. Then choose nested source globalization and a structural floor
+$C_{\rm input}+(C_{\rm shape}+2)C_{\rm observable}+n_0+1$.
+Next choose the base allowance and input powers, then late prime/common-side bounds and source size. The final $U$ bounds both the side requirement and output cost; all choices occur before the arbitrary box. The source constructs a padded sampler, bounds native chart/seed and return cost by powers of $p+2$, invokes the scalar endpoint passage, and transfers the conclusion from a clipped globally bounded input back to the original box. This chronology is important: an input-dependent exponent would not establish \eqref{relative}.
+
+What remains for a fully independent proof is the canonical zero-layer degree-scalar passage and its exact common-side geometry, including the positive score, support preservation and final extraction. The source declaration is \texttt{exists\_\allowbreak{}relative\allowbreak{}Patch\_\allowbreak{}scalar\allowbreak{}Base\_\allowbreak{}fin\_\allowbreak{}power}; it is not established merely by the chronology or by the existence of a native absolute rule.
+
+\subsection{Prepared positive stage: quantified composition}
+The central prepared passage for $m<s$ has the order
+\[
+ \exists r_{\rm req},r_{\rm prec}\quad
+ \forall r_{\rm prep}\ge2\quad
+ \exists r_{\rm pass}\ge2.
+\]
+Here $r_{\rm req},r_{\rm prec}$ control sampling rank and approximation precision. The arbitrary positive-rank input is decomposed by lowest weight $j\in[1,s]$, with lowest rank $D>0$ and remaining rank $d-D$. In a prepared slice, a rank family $L$ has total sampling rank $\le jD$, coordinate cap, and required rounded rank; polynomial coordinates of the lowest normalized origin admit an exact decomposition into the prepared family, integer polynomial part, constant part and small polynomial error. The error is bounded by $e^{-(p+2)^{r_{\rm prec}}}$ throughout the prepared integer box. This is the prepared interface, not an unquantified approximation.
+
+The input preparation theorem (lowest-weight early/late preparation) chooses $r_{\rm prep}$ and cost exponent $r_{\rm cost}$ after the first two powers are fixed. Only then obtain $r_{\rm pass}$. Set
+\begin{equation}
+ E_+=\max\{\max(r_{\rm cost},r_{\rm req})+1,
+             \max(r_{\rm cost},r_{\rm pass})+1\}.\label{Epos}
+\end{equation}
+For $p\ge2$, $x=p+2\ge4$ and any nonnegative powers $u,v$,
+$x^u+x^v\le2x^{\max(u,v)}\le x^{\max(u,v)+1}$. Consequently the prepared source loss and passage cutoff are paid by \eqref{Epos}; the prepared side is still at least the required $e^{x^{r_{\rm pass}}}$. A prepared output of rank at most $D_0+s(D+(d-D))=D_0+s d$ and cost $x^{r_{\rm pass}}$ composes with the preparation slice of cost $x^{r_{\rm cost}}$. The transport lemma supplies the original input conclusion at cost $x^{E_+}$. The clipped input agrees on the box; it changes neither score nor nonzero support there.
+
+This is a full proof of the outer prepared-to-positive adapter conditional on the specified preparation and prepared-passage existence results. In the source these are \texttt{exists\_\allowbreak{}relative\allowbreak{}Patch\allowbreak{}Fin\allowbreak{}Positive\allowbreak{}Power\_\allowbreak{}of\_\allowbreak{}prepared} and \texttt{exists\_\allowbreak{}prepared\allowbreak{}Relative\allowbreak{}Patch\allowbreak{}Power\allowbreak{}Passage}. The latter constructs structural and candidate power bounds, positive source-family sampling, native detector and return budgets, precision, and final extraction; it is a principal inner obligation, not discharged by \eqref{Epos}.
+
+\subsection{Finite induction and all coordinate types}
+Assume the zero-stage contract and positive passage. At stage $m+1$ choose $E_{m+1}=\max(E_0,E_+)$. If rank is zero, apply stage zero, lowering its nonnegative target from $(1-\delta)\lambda$ to $(1-\delta)^{m+2}\lambda$; cost monotonicity applies. If rank is positive, use the positive-stage contract. This proves $\mathsf R(m+1,E_{m+1})$. Induction up to the fixed $s$ terminates and supplies an exponent $E=E_s\ge2$.
+
+For any finite nonempty $X$, biject $X$ with $\{0,\ldots,|X|-1\}$. Reindex sides, input and patch. The scores, rank, degree labels, support and coordinate count are unchanged; the conclusion transports back. Hence the finite-coordinate rule yields the general-coordinate rule. This is the algebraic outer content of \texttt{Relative\allowbreak{}Patch\allowbreak{}Fin\allowbreak{}Induction\allowbreak{}Rule.to\_\allowbreak{}general} and the finite stage-induction helpers. It verifies the final assembly of the conditional uniform lifting theorem, not the deepest positive-step implementation.
+\section{Amplification: a rigorous outer construction}
+Put $H_0=1+\xi$ from the absolute seed. Choose
+\[
+ \delta=\frac{H_0-1}{4(s+1)H_0},\qquad
+ \kappa=(1-\delta)^{s+1}.
+\]
+Then $0<\delta<1/4$, $0<\kappa<1$, and Bernoulli gives
+\[
+ \kappa^2 H_0\ge (1-2(s+1)\delta)H_0=(H_0+1)/2>1.
+\]
+In particular $\kappa H_0>1$. The discount is chosen before the relative lifting exponent $E=E(s,\delta)\ge2$.
+
+\begin{lemma}[Two calls and rank/cost composition]
+Suppose both native rules $\mathsf A(x,a,Ha,D)$ and $\mathsf A(x,Ha,H^2a,D)$ hold, with $x\ge2$, $n_0\le x$, $e^{-x}\le a$, $H\ge1$ and $H^2a\le1$. Under $\mathsf R(s,E)$ one has
+\[
+ \mathsf A\bigl(x+(x+2)^E,a,\kappa H^2a,(s+1)D\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Start with native prime box sides at least $\exp(x+(x+2)^E)$ and mean at least $a$. The first rule yields a slice with sides at least $e^{-x}N_i\ge\exp((x+2)^E)$ and a patch $A$ of rank $d\le D$, complexity at most $x$, and score at threshold $Ha$ at least $e^{-x}$. Pull back the input; it stays admissible. Apply the final relative rule at parameter $x$, base threshold $Ha$, terminal native target $H^2a$ and rank cap $D$ supplied by the second absolute rule. Its hypotheses hold: $w(A)\le s$, and $e^{-x}\le Ha\le H^2a\le1$. The output target is $\kappa H^2a$, rank at most $D+s d\le(s+1)D$, cost at most $(x+2)^E$. Composing the slices gives the stated total cost. Note that the second native rule is a hypothesis of relative lifting, not an attempt to infer high mean directly from a weighted score.
+\end{proof}
+
+\begin{lemma}[Low-density stability]
+Let $H>1$ and $\kappa^2 H\ge1$. If $a>0$ and $(\kappa H^2)^2a\le1$, then $H^2a\le1$, $H^2(Ha)\le1$ and $a\le Ha$. In fact $H^2a<1$.
+\end{lemma}
+\begin{proof}
+The input bound is $\kappa^2 H^4a\le1$, while $\kappa^2 H\ge1$ implies $H^3a\le1$. Thus $H^2a\le H^{-1}<1$. The monotonicity $a\le Ha$ is immediate.
+\end{proof}
+
+Define, for the original density parameter $p\ge\max(2,n_0)$,
+\begin{align*}
+ H_{j+1}&=\kappa H_j^2,& H_0&=1+\xi,\\
+ X_0&=(p+2)^{C+1},&X_{j+1}&=(2+X_j)^{K},\quad K=E+1\ge3,\\
+ D_j&=(s+1)^j\lfloor(p+2)^C\rfloor.
+\end{align*}
+The exact closed gain formula is $H_j=\kappa^{-1}(\kappa H_0)^{2^j}$, by induction. Moreover $H_j>1$, $\kappa^2 H_j\ge1$: the initial inequalities hold and $H_{j+1}>H_j$ as $\kappa H_j>1$. Since
+$x+(x+2)^E\le(x+2)^{E+1}$ for $x\ge2$, the two-call lemma and low-density stability prove by induction:
+\begin{equation}
+ \forall a\ge e^{-p}\text{ with }H_j^2a\le1,\qquad
+ \mathsf A(X_j,a,H_ja,D_j).\label{amp}
+\end{equation}
+At stage zero this is the CRT seed. At a successor use the previous rule at $a$ and $H_ja$; $p\le X_j$ and $n_0\le p$ ensure the side hypotheses. Both required low-density conditions follow from the lemma. This proves the exact gain/rank/resource family represented by \texttt{Low\allowbreak{}Density\allowbreak{}Relative\allowbreak{}Absolute\allowbreak{}Rule.iterate}.
+
+\section{Choosing one level: explicit finite budgets}
+
+Set
+\[
+ t=\frac1{4\log K},\qquad
+ \nu=t\log2,\qquad \beta=1-\nu/2,
+ \qquad j=\lfloor t\log p\rfloor.
+\]
+Then $0<\nu\le1/4$, $7/8\le\beta<1$ and
+$p^\nu/2\le2^j\le p^\nu$, $K^j\le p^{1/4}$.
+
+\paragraph{Gain.}
+Since $\kappa<1$, $\log H_j\le2^j\log H_0\le p^\nu\log H_0$. Therefore $H_j^2 e^{-p}\le1$ whenever $p^{1-\nu}\ge2\log H_0$. Define
+\[
+ G=\frac{\kappa H_j}{2},\qquad
+ c_d=\frac14\log(\kappa H_0)>0.
+\]
+Exactly
+$\log G=2^j\log(\kappa H_0)-\log2
+\ge2c_d p^\nu-\log2$. Hence $\log G\ge c_d p^\nu$ once $c_dp^\nu\ge\log2$.
+
+\paragraph{Rank.}
+For any $d\le D_j$,
+\begin{align*}
+ \log(d+1)
+ &\le\log2+j\log(s+1)+C\log(p+2)\\
+ &\le B\log(p+2),\quad B=1+C+t\log(s+1).
+\end{align*}
+The actual rank scale is polynomial in $p$, so its logarithm has growth exponent zero, not a positive power of $p$. This is why the source's abstract rank-growth argument uses $q=1$.
+
+\paragraph{Resource.}
+Set $D=C+1$. Since $X_j\ge2$, $\log(2+X_j)\le\log X_j+\log2$. Induction gives
+\[\log X_j+2\log2\le K^j(D\log(p+2)+2\log2).\]
+Indeed multiplying the induction inequality by $K$ pays the $K\log2+2\log2$ overhead because $K\ge2$. Let $U=(2+X_j)^E$. Then $U\ge X_j\ge p$, $U\ge1$, and
+\begin{equation}
+ \log U\le D_*p^{1/4}\log(p+2),\qquad
+ D_*=E(D+3)=E(C+4).
+ \label{resource}
+\end{equation}
+The source declares this exact coefficient. Thus the double-log interval budget will dominate the single-log resource cost, provided the potential exponent exceeds $1/4$. Importantly $U$ itself need not be polynomial in $p$; taking its logarithm is legitimate because the side cutoff is exponential in $U$.
+
+\paragraph{Explicit sufficient thresholds.}
+The source uses eventual bounds. One can make the outer thresholds explicit in terms of the still unknown inner constants. For $p\ge2$ and $\epsilon>0$,
+\begin{equation}
+ \log(p+2)\le2\log p\le2p^\epsilon/\epsilon.\label{logs}
+\end{equation}
+The first inequality is $p+2\le p^2$; the second follows from $\log x\le x$ at $x=p^\epsilon$.
+
+Let $L_0=\log(4P)>0$ and
+\[
+ W=(2s^2+1)B+D_*,\quad
+ \epsilon_1=(\beta-1/4)/2>0,\quad \epsilon_2=\nu/4>0.
+\]
+Choose a real $T_*$ at least the maximum of
+\begin{align*}
+ &4,n_0,\quad (2\log H_0)^{1/(1-\nu)},\quad
+ (\log2/c_d)^{1/\nu},\quad (1/c_d)^{1/\nu},\quad
+ (2c_d)^{1/(1-\nu)},\\
+ &\left(2W/\epsilon_1\right)^{1/\epsilon_1},
+ \quad\left(2L_0/(\beta c_d)\right)^{2/\nu},
+ \quad\left(8s^2 B/(\epsilon_2\beta c_d)\right)^{1/\epsilon_2}.
+\end{align*}
+For $p\ge T_*$, the low-density condition holds, $\log G\ge c_dp^\nu$, $c_dp^\nu\ge1$, and $p-c_dp^\nu\ge p/2\ge2$. From \eqref{logs} the large threshold also implies
+\begin{align}
+ ((2s^2+1)B+D_*p^{1/4})\log(p+2)&\le p^\beta,\label{fit}\\
+ L_0+2s^2 B\log(p+2)&\le \beta c_d p^{\nu/2}.\label{pay}
+\end{align}
+For \eqref{fit}, bound the left by $W p^{1/4}\log(p+2)$ and use $\epsilon_1+1/4=\beta-\epsilon_1$. For \eqref{pay}, the last two thresholds allocate half of $\beta c_dp^{\nu/2}$ to each summand, using $\nu/2-\epsilon_2=\epsilon_2$. These are sufficient explicit real cutoffs; they are not claimed optimal or independently formalized in Lean. They avoid the unspecified eventual thresholds of the source and depend only on source-contract constants.
+
+\section{From native amplified rule to one-dimensional scored patch}
+
+For a nonempty AP-free interval subset of density $\alpha$, let
+$p=\max(2,\log(2/\alpha))$ and $Y=\log\log N$. Assume
+\[
+ p\ge T_*,\qquad p^\beta+\log2\le Y.
+\]
+Then $e^{-p}=\alpha/2$. From \eqref{fit} and \eqref{resource}, $\log U\le p^\beta$, so $\log N\ge2U$. In particular $N\ge\exp U$.
+
+Take $a=\alpha/2=e^{-p}$. By \eqref{amp} the native rule at parameter $X_j$ with target $H_j a$ holds, and $H_j^2a\le1$ implies $Ha\le1$. On the one-coordinate interval use the rank-zero constant patch of value one. Its score at $a$ is $\alpha-a=a\ge e^{-X_j}$ and complexity and weight count are zero. Apply $\mathsf R(s,E)$ at parameter $X_j$, with native rule $\mathsf A(X_j,a,H_j a,D_j)$. Its required side is $\exp((X_j+2)^E)=e^U$, already provided. We obtain a residue slice of length $M>0$ with positive step $q_0$, start $a_0$, and patch of rank $d\le D_j$ satisfying
+\begin{gather}
+ \log M\ge\log N-U,\quad L+1\le e^U,\quad
+ \log(d+1)\le B\log(p+2),\\
+ \E_{0\le n<M}\bigl(1_A(a_0+q_0 n)-G\alpha\bigr)P(n)\ge e^{-U}.
+ \label{rowscore}
+\end{gather}
+The constant rank-zero patch exists as a kernel on the empty coordinate family; equivalently the source packages this mean-input adapter as \texttt{Relative\allowbreak{}Patch\allowbreak{}Induction\allowbreak{}Rule.of\_\allowbreak{}mean\_\allowbreak{}increment}. The positivity of the constant score is the only mean input, and the relative rule supplies the actual one-dimensional scored patch. This reconstruction matches \texttt{APFree\allowbreak{}Interval.patch\_\allowbreak{}of\_\allowbreak{}relative\_\allowbreak{}absolute} and \texttt{subquadratic\_\allowbreak{}patch\_\allowbreak{}source\_\allowbreak{}of\_\allowbreak{}relative\_\allowbreak{}family}. In source the abstract potential uses $A_0=q=1$.
+
+\section{Independent proof of the exact log-log reset wrapper}
+We show how to get the source's precise log-log loss directly from the primitive polynomial reset \eqref{resetprimitive}, with no appeal to the source's sliced wrapper.
+
+\begin{lemma}
+Let \eqref{rowscore} hold with $U\ge1$, and let $R\ge\log(d+1)$, $V\ge\log U$. Suppose
+\begin{equation}
+ \log\log N\ge
+ \log\bigl(4P(\log(2C_R)+3)\bigr)+(2s^2+1)R+V.
+ \label{resetroom}
+\end{equation}
+For $b=G\alpha$, there is an inside progression of the original interval of length $\ell>1$ and average greater than $b$, with
+\[
+ \log\log\ell\ge\log\log N-
+ \bigl(\log(4P)+2s^2R\bigr).
+ \label{resetloss}
+\]
+\end{lemma}
+\begin{proof}
+Positive score implies $b<1$ since $0\le f,P\le1$; also $b>0$. Set $Q=P(d+1)^{2s^2}\ge1$ and $Z=\log N/(4Q)$. Exponentiating \eqref{resetroom} shows
+\[
+ Z\ge(\log(2C_R)+3)(d+1)U
+ \ge\log(2C_R)+\log(d+1)+2U.
+\]
+For the second inequality use $d+1,U\ge1$ and $\log(d+1)\le d+1$. Choose $T=\lceil e^Z\rceil$ so $e^Z\le T\le2e^Z$ and $T>1$. The score $\sigma=e^{-U}>0$ gives
+$\sigma T\ge2C_R(d+1)e^U\ge C_R(d+1)(L+1)$.
+Also $Z\ge\log2$ and $Z\ge2U$, so
+\[
+ Q\log T\le Q(Z+\log2)\le2QZ=\tfrac12\log N
+ \le\log N-U\le\log M.
+\]
+Thus the second primitive hypothesis $T^Q\le M$ holds. Applying \eqref{resetprimitive} to the slice input and composing positive affine steps gives a progression inside the original interval, length $\ell\ge T$ and elevated mean. Since $\log\ell\ge Z$, the claimed log-log loss follows.
+\end{proof}
+The only geometric input in this lemma is the quantitative polynomial reset itself; the log-log cutoff, ceiling, composition and loss are proved independently. The rank-one counterexample in the earlier appendix rules out replacing this power-scale guarantee with a finite additive log-length loss for all arbitrary bounded scored inputs.
+
+\section{Descent, termination, and an explicit all-length constant}
+Let
+\[
+ C_{\min}=\max\{0,\log2,\log[4P(\log(2C_R)+3)]\}.
+\]
+Choose $N_{\rm fix}$ from the fixed-density terminal theorem at density $e^{-T_*}$ and define
+\[
+ C_0=\max\{C_{\min},0,\log\log(\max(2,N_{\rm fix}))\}.
+\]
+Assume a nonempty AP-free interval state satisfies
+\begin{equation}
+ Y=\log\log N\ge p^\beta+C_0.\label{invariant}
+\end{equation}
+If $p\le T_*$, its density is at least $e^{-T_*}$, while \eqref{invariant} gives $N\ge N_{\rm fix}$. This contradicts terminal exclusion.
+
+Otherwise $p>T_*$ and the scored patch construction applies. Use $R=B\log(p+2)$ and $V=D_*p^{1/4}\log(p+2)$; \eqref{fit} and the choice of $C_0$ ensure \eqref{resetroom}. The resulting progression has positive mean $\alpha'>G\alpha$ and its pullback is again nonempty and AP-free. Because
+$\log(2/\alpha')<\log(2/\alpha)-\log G$ and $2\le p-c_dp^\nu$, its parameter obeys
+\[
+ p'=\max(2,\log(2/\alpha'))\le p-c_dp^\nu\le p-1.
+\]
+Concavity for $0<\beta<1$ implies
+\[
+ p^\beta-(p')^\beta\ge\beta p^{\beta-1}(p-p')
+ \ge\beta c_d p^{\beta+\nu-1}=\beta c_dp^{\nu/2}.
+\]
+By \eqref{pay} this pays the entire loss \eqref{resetloss}, so the invariant holds at the new state. Every step decreases $p$ by at least one and $p\ge2$. After finitely many steps we must reach the forbidden terminal state. Therefore no nonempty AP-free interval can satisfy \eqref{invariant}.
+
+\begin{theorem}[Quantitative consequence with explicit outer constants]
+Under the structural contracts above, put
+\[
+ \gamma=\frac1\beta=1+\eta,\qquad
+ c_*=(1/2)^{1/\beta},\qquad
+ C_*=\max\bigl\{e^2,\exp(c_*(2C_0)^\gamma)\bigr\}.
+\]
+Then \eqref{target} holds with $C=C_*$, $c=c_*$ and $\eta=\gamma-1>0$.
+\end{theorem}
+\begin{proof}
+If a maximizing set is empty, the bound is immediate. Otherwise invariant failure gives
+$Y<p^\beta+C_0$. For $Y\ge2C_0$ this implies $p\ge(Y/2)^{1/\beta}$. Since $\alpha\le\exp(2-p)$, the bound follows with prefactor $e^2$. For $N\ge3$ one has $Y>0$. When $Y<2C_0$, the trivial bound $r_k(N)\le N$ is dominated by the stated $C_*$ because
+$C_* e^{-c_*Y^\gamma}\ge1$. Thus the all-$N$ statement follows directly.
+\end{proof}
+The source chooses a finite-prefix sum instead of our max prefactor patch; both prove existence of a positive constant. This explicit $C_*$ is a mathematically justified outer alternative, not the named Lean theorem's literal witness extraction. The unresolved numerical inputs are $C,\xi,E,C_R,P,N_{\rm fix}$ and their dependence on fixed $k$. No numerical value for them is inferred from their existential declarations. In particular, $K=E+1$ is the amplification resource base, not the project-specific $K$ appearing in earlier Gowers-type explicit bounds. Setting it to one would invalidate the selection scheme.
+
+
+\section{Deepening the quantitative polynomial reset}
+The primitive reset was previously a single contract. We now reconstruct its finite-layer induction and identify smaller remaining analytic assumptions. The relevant source declarations are \texttt{exists\_\allowbreak{}polynomial\_\allowbreak{}coordinate\_\allowbreak{}partition\_\allowbreak{}bound}, \texttt{Polynomial\allowbreak{}Coordinate\allowbreak{}Partition\allowbreak{}Bound.freeze\_\allowbreak{}layer}, \texttt{Polynomial\allowbreak{}Coordinate\allowbreak{}Partition\allowbreak{}Bound.layer\_\allowbreak{}score\_\allowbreak{}step}, \texttt{Layer\allowbreak{}Reset\allowbreak{}Scales.reset\_\allowbreak{}from}, and \texttt{polynomial\_\allowbreak{}patch\_\allowbreak{}density\_\allowbreak{}increment}.
+
+\subsection{Simultaneous recurrence and coordinate partition}
+For $h\ge0$ let the partition property $\mathsf{Part}(h,K_h,p_h)$ mean: for $d$ real polynomials $P_i$ of degree at most $h$, positive integers $N,H$, $H\ge K_h(d+1)$ and $N\ge H^{p_h(d+1)^{2h}}$, there is a partition of $[0,N)$ into positive-step progression cells such that
+\[
+ \#\mathrm{cells}\,H\le2^hN
+\]
+and on each cell and each coordinate the values $P_i$ differ from a cell-dependent real constant plus integers by at most $h/H$. This is the actual source interface, including its cell count and simultaneous all-coordinate error.
+
+For $h=0$ choose the entire interval and the constant polynomial values; $K_0=p_0=1$ works. In the degree step the large finite harmonic input is a simultaneous monomial recurrence. Its degree-reduction form states that for every new scale $T$ large relative to $d+1$, there exists a single positive $q\le T^{(h+2)e_h(d+1)^2}$ and integer top coefficients $m_i$, independent of the starting integer $a$, such that
+\[
+ P_i(a+qn)=R_{a,i}(n)+m_i n^h+\varepsilon_{a,i}(n),
+ \quad \deg R_{a,i}\le h-1,\quad
+ |\varepsilon_{a,i}(n)|\le1/T\quad(0\le n<T).
+\]
+Once $q^h$ times the top coefficients are simultaneously within $T^{-(h+1)}$ of integers, this identity follows simply by the binomial expansion and rounding the top term. The source obtains such recurrence through its polynomial Weyl inverse bound, Schmidt lattice/short-dual-vector argument and exact denominator budget. These are nontrivial analytic inputs; their proof is not replaced by ordinary linear simultaneous Dirichlet for higher-degree monomials.
+
+Assuming that recurrence contract, the partition step has the following full quantitative proof. Write
+$r=p_{h-1}(d+1)^{2(h-1)}$, $T=H^r$ and choose
+\[
+ K_h=\max(K_{h-1},K_{\rm recur,h}),\qquad
+ p_h=p_{h-1}((h+2)e_h+1).
+\]
+The initial lower bound for $N$ gives
+$N\ge T^{(h+2)e_h(d+1)^2+1}\ge qT$. Partition into all residues modulo $q$, splitting each into length-$T$ blocks and a truncated final block. There are at most $N/T+q\le2N/T$ parent blocks. On every parent block use the lower-degree polynomials $R_{a,i}$, invoke $\mathsf{Part}(h-1,K_{h-1},p_{h-1})$ on length $T$ and then restrict the child partition to the true parent length. Restriction cannot increase its number of nonempty cells. Each parent gives at most $2^{h-1}T/H$ child cells, yielding at most $2^hN/H$ total. The integer top term is absorbed into each child integer correction and the total error is
+$(h-1)/H+1/T\le h/H$.
+Thus the exact source partition property follows by induction. This agrees with \texttt{Polynomial\allowbreak{}Coordinate\allowbreak{}Partition\allowbreak{}Bound.step}, with $K_{\rm recur,h}$ and $e_h$ the Schmidt recurrence constants. The remaining harmonic input is the source recovery of these simultaneous recurrence constants from the Weyl inverse theorem.
+
+For all $h\le s$, one may take uniform constants $K_s$ and $p_s$ by maxima of the individual positive constants and powers (the source uses an increasing sum for the powers); enlarging them only strengthens the side assumptions.
+
+\subsection{Normalized freezing and score-cell lemma}
+For a degree-$s$ patch with all weights at least $h$, set $D$ to the number of initial weight-$h$ slots; sorted weights put them in one contiguous lowest block. The source constructs a normalized origin using a unit lower-triangular residual matrix and an integral determinant-one change of basis. Hence polynomial coordinates of the lowest block have degree at most $h$ and are valid input for the preceding simultaneous partition. The precise source freezing contract is:
+
+\begin{quote}
+If the lowest block has $D$ coordinates and the partition scale is $H$, under
+$2^{h+1}h/H<1$ and $2Dh/H<1/12$,
+then on each progression cell there is a patch of rank $d-D$, with the same kernel Lipschitz bound and exactly the remaining weight labels. Its pointwise discrepancy from the original patch is at most $L(2Dh/H)$. The partition cell count is at most $2^hN/H$.
+\end{quote}
+Its source proof uses the normalized origin, integral change of basis, the integer-polynomial coordinate lifts, and the triangular affine reset. The smallness conditions ensure the normalized integer representatives are compatible with a degree-bounded polynomial lift; this is not justified by merely choosing arbitrary nearest integers point by point. This remains a distinct geometric obligation.
+
+The following step after freezing is elementary and exact. Let a partition of an $N$-point interval consist of $J$ cells, with $JH\le C_bN$. Suppose original patch scores $(f-b)A$ have mean at least $\sigma>0$ and each summand is at most one. Cells of length smaller than $\sigma H/(8C_b)$ have total length less than
+$J\sigma H/(8C_b)\le\sigma N/8$. If all larger cells had mean score at most $3\sigma/4$, the total normalized score would be at most $\sigma/8+3\sigma/4=7\sigma/8$, a contradiction. Thus one cell of sufficient size has score above $3\sigma/4$. If its frozen patch differs by at most $\sigma/4$, the new score is above $\sigma/2$, because $|f-b|\le1$.
+
+Taking $C_b=2^h$ and $8LDh\le\sigma H$ yields:
+\[
+ \ell\ge\sigma H/2^{h+3},\qquad
+ \text{retained score}>\sigma/2.
+\]
+This proves the source's score-cell extraction exactly from normalized freezing. It leaves only the actual residual-coordinate freezing geometry as a deeper input.
+
+\subsection{Exact layer schedule and primitive reset constant}
+Let $d$ be original rank, $L$ the kernel bound, $K_s,p_s$ uniform partition constants. Put
+\[
+ B_s=p_s(d+1)^{2s},\quad
+ T_h=T^{(2B_s)^{s+1-h}},\quad
+ H_h=T_{h+1}^2,\quad \sigma_h=\sigma/2^h
+ \quad(1\le h\le s).
+\]
+Then $H_h^{B_s}=T_h$, $T_{s+1}=T$, and the initial side requirement is
+$N\ge T_1=T^{(2p_s)^s(d+1)^{2s^2}}$.
+Assume the scale inequalities
+\begin{align*}
+ &T\ge K_s(d+1),\quad T>2^{s+1}s,\quad T>24ds,\\
+ &\sigma T\ge8Lds2^s,\quad \sigma T\ge2^{2s+3}.
+\end{align*}
+At every stage $h\le s$ these imply the partition size condition
+$H_h^{p_s(D+1)^{2h}}\le T_h\le N_h$, the two smallness conditions, score-room $8LDh\le\sigma_h H_h$, and
+$T_{h+1}\le\sigma_h H_h/2^{h+3}$. The last follows from $H_h=T_{h+1}^2$ and $\sigma T\ge2^{2s+3}$. Therefore the preceding score-cell lemma removes the entire lowest block of weight $h$, preserving rank cap and kernel Lipschitz and multiplying the score lower bound by at worst $1/2$. New side is at least $T_{h+1}$; weights now start at $h+1$. If there is no slot of weight $h$, the source permits a zero-size lowest block in the same step. Alternatively no removal is needed, and the whole interval preserves all the weaker bounds since $T_h\ge T_{h+1}$.
+
+After $s$ such steps no positive weight remains, since all weights are at most $s$. The patch has rank zero and a constant kernel value in $[0,1]$. A strictly positive weighted score forces the ordinary mean to exceed $b$. The terminal length is at least $T$; composing all positive-step progressions preserves interval containment. This proves the primitive reset from the two remaining geometric/harmonic contracts.
+
+The source's budget lemma chooses
+\[
+ C_R=2\bigl(K_s+2^{s+1}s+24s+8s2^s+2^{2s+3}+1\bigr),
+ \qquad P=(2p_s)^s.
+\]
+If the surplus is $\sigma$, necessarily $\sigma\le1$; any $T$ with
+$\sigma T\ge C_R(d+1)(L+1)$ satisfies all five scale inequalities above. For example $(d+1)(L+1)\ge 1,d+1,Ld$, and $T\ge\sigma T$. This proves the exact primitive bound \eqref{resetprimitive} with the same displayed constant selection as the source. Its exponents are smaller proof-family obligations rather than unspecified global density machinery. The outstanding independent proofs are simultaneous polynomial monomial recurrence with the source's quantitative exponents and the normalized freezing/triangular lift. Neither is inferred solely from the elementary rank-one matching theorem.
+
+\section{Deepening the fixed-density termination}
+The source proves a uniform cyclic AP count via ordered hypergraph removal, then transfers into the integer interval. We reconstruct the counting implication independently from the standard multipartite hypergraph removal theorem, whose proof is not reproduced here.
+
+Fix $K\ge3$. For a finite cyclic group $G$ and $A\subseteq G$ of density at least $\theta>0$, form a $K$-partite $(K-1)$-uniform hypergraph, vertex parts indexed by $0,\ldots,K-1$, each a copy of $G$. For the edge omitting part $j$, require
+\[
+ L_j(x)=\sum_{i\ne j}(i-j)x_i\in A.
+\]
+A simplex corresponds to an AP because $L_j(x)=a+j d$ with
+$a=\sum_i i x_i$, $d=-\sum_i x_i$. The map $x\mapsto(a,d)$ is surjective with every fiber of size $|G|^{K-2}$: after choosing $x_2,\ldots,x_{K-1}$ solve for $x_0,x_1$ (coefficient determinant $\pm1$). This works for every cyclic modulus, not just primes. Consequently the simplex density equals the normalized cyclic AP count. The diagonal tuples with $d=0$ and $a\in A$ number at least $\theta |G|^{K-1}$. They are pairwise edge-disjoint: any shared omitted-part edge fixes $K-1$ coordinates, and $\sum_i x_i=0$ fixes the last coordinate. To destroy all simplices requires deleting at least that many edges. By multipartite hypergraph removal, choose total deletion allowance below $\theta|G|^{K-1}$. If the ordinary theorem is normalized by the total vertex count $K|G|$, take its deletion parameter $\epsilon<\theta/K^{K-1}$; its simplex threshold rescales to our partite count normalization by a fixed factor $K^K$ (and by the fixed labeling factor if labeled copies are used). Hence it forces a positive lower bound $c(K,\theta)$ on the normalized cyclic AP count, uniformly in $G$. For $K=2$ the count is simply density squared. This is the underlying removal-to-count argument. The source proves its own quantitative ordered removal result \texttt{has\allowbreak{}Uniform\allowbreak{}Ordered\allowbreak{}Pattern\allowbreak{}Removal\_\allowbreak{}source\allowbreak{}Full}, including bundle, cut reduction, hierarchy and schedule construction; we have not reconstructed that internal removal proof.
+
+Now take $S\subseteq[0,N)$ of density at least $\theta$. Embed its representatives in $G=\mathbb Z/(4N)\mathbb Z$; density is at least $\theta/4$. Let $c>0$ be the corresponding uniform $K=\max(2,k)$ cyclic count lower bound. All diagonal progressions contribute at most $1/(4N)$ of the normalized count. Thus for $N\ge\lceil1/c\rceil+1$ there is an AP with nonzero cyclic difference and all representatives in $[0,N)$. For consecutive representatives $x_j,x_{j+1}$, differences lie in $(-N,N)$ and are all congruent modulo $4N$. Two such differences cannot differ by a nonzero multiple of $4N$, so they are equal as integers and nonzero. Reverse if negative. This yields a positive-step integer $K$-AP and hence a $k$-AP. This is the precise padding/no-wrapoff diagonal terminal transfer used by the source (source chooses the conservative same $N_0=\lceil1/c\rceil+1$); no assumption of cyclic AP-freeness was slipped in.
+
+Thus the fixed-density terminal can rely on the established hypergraph removal theorem, and its source-specific proof obligation reduces to the ordered removal theorem family. This independently verifies the count-to-ordinary-AP bridge and exact $N_{\rm fix}$ formula given a uniform cyclic count constant.
+
+
+\section{Reciprocal consequence and 4-AP specialization}
+The central target is density decay, but the reciprocal consequence is useful as an exact interface check. For a positive integer set containing no $k$-AP, each dyadic block $[2^m,2^{m+1})$ contributes at most $2^{-m} r_k(2^m)$. Under \eqref{target}, this is eventually bounded by a constant times $m^{-B}$ for any fixed $B>1$, because $\log\log(2^m)=\log m+\log\log2$ and $1+\eta>1$. Summation converges. Thus divergent reciprocals imply arbitrary finite lengths $k\ge3$. Length two follows from the length-three result and length one and zero are immediate (or truncate a progression). This gives the comparator's exact reciprocal statement, but does not retroactively verify the density-generating machinery.
+
+For every fixed $b>0$, \eqref{target} also implies $r_k(N)\le C_bN/(\log N)^b$ for all $N\ge3$ by the same exponential comparison and a finite-prefix enlargement. For $k=4$, specialize $s=2$ in all conditional formulas above. The quantitative decay is stronger asymptotically than any fixed inverse-log-power estimate if the deep contracts hold. The exponent $\gamma$ is determined by $E(2,\delta)$, the constant $C_*$ depends on the explicit threshold and fixed-density bound, and the theorem does not determine $r_4(N)$ exactly. The symbolic constants are not evidence for an exact prefactor two or a numerical frontier record without extraction and source validation.
+
+\section{Comparison with the manuscript's retained geometry}
+
+The public Family 159 manuscript (198-page source corpus mapped in v1) declares an integer interval theorem with
+$N\exp[-c(\log N)^\epsilon]$ decay. Its stated outer mechanism in the introduction, setup and iteration sections retains a triangular two-box certificate: on a bounded number of layers, dimensions increase additively by polynomials of the initial density parameter and upper-layer dimensions; log-widths increase by polynomials of dimensions and strictly higher-layer log-widths; the determining equations of the old variables survive exact integer reparameterization. A fixed multiplicative gain needs at most $O(p)$ rounds, provided this entire triangular geometry is preserved. Descending induction on the finitely many layers bounds all dimensions, widths and root-side losses by powers of $p$. A polynomial initial log-side then suffices, giving the stronger single-log bound.
+
+To make the distinction precise, suppose the recurrence is
+\[
+ d_i^{(t+1)}\le d_i^{(t)}+P_i(p,d_{>i}^{(t)}),\qquad
+ Q_i^{(t+1)}\le Q_i^{(t)}+R_i(p,d^{(t)},Q_{>i}^{(t)}).
+\]
+All dimension and width initial values and polynomials are bounded as stated, and assume the per-round root log-side loss is polynomial in these values. For a fixed number $J$ of layers and at most $T=O(p)$ rounds, descending induction gives
+$D_i=d_i^{(0)}+T P_i(p,D_{>i})$ and
+$V_i=Q_i^{(0)}+T R_i(p,D,V_{>i})$ as polynomial bounds. This controls cumulative side loss by $T$ times a polynomial, and initial log-side at least this plus the required polynomial cutoff suffices. The target density threshold eventually exceeds one. This is a rigorous abstract outer recurrence under the stated assumptions, not an independent verification that the full manuscript satisfies every inner determinant, model, rank and margin assumption.
+
+The actual named Lean chain examined here instead resets on ordinary progressions, with initial side threshold $T^{P(d+1)^{2s^2}}$. Repeated plain resets consume log-log length, not additive log-side. Our exact independent-linear obstruction shows this difference is not merely a bad numerical constant for an arbitrary scored reset. It does not rule out a specialized AP-free input theorem, or the retained triangular mechanism, or an alternative proof of the manuscript. Improving a double-log potential does not attain single-log decay.
+
+This exposition does not claim an inconsistency in the manuscript. The residual verification task is to bind the actual iterative inner retained-geometry hypotheses of that separate stronger proof. The source graph and named Lean theorem do not establish their equivalence.
+
+\section{Exact source obligations and remaining proof gaps}
+
+\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.35\linewidth}>{\raggedright\arraybackslash}p{.37\linewidth}}
+\hline
+Layer & Source families & Independent reconstruction status\\\hline
+\endhead
+Formal target & Model; Results/Conclusions & Exact statement and selected comparator scope matched. No fresh whole-source replay.\\
+Native seed & AbsoluteCRTPolynomialPatch; ProductiveAbsoluteCRTPatches; RelativePatchPositivePowerInduction & CRT density-threshold and identity-slice adapter proved. Productive absolute CRT-window and scored-window conversion remain inner source proofs.\\
+Weight-zero & RelativePatchScalarBaseFin & Exact exponent-selection/geometry dependency order mapped. Canonical scalar sampler, late primes and actual extraction remain independently unproved in this exposition.\\
+Positive successor & PreparedRelativePositivePassage; RelativePatchPositivePowerInduction; RelativePatchFiniteCoordinateReduction & Prepared quantifier order and cost/rank composition proved. Inner detector, nested candidate globalization, rank/precision preparation, same-source final extraction remain independently unreconstructed here.\\
+Amplification & RelativePatchAmplification; RelativeAmplificationDiscount; LowDensityAmplification; RelativePatchAmplificationIteration; AmplificationFinalCostGrowth & Two-call composition, low-density branch, exact gain/resource and selected level proved.\\
+Source adapter & UniformRelativePatchSource; AmplificationSourceRankBudget; AmplificationSourceResourceBudget & Exact one-coordinate input, target, rank and cost implications proved, given relative contract. Explicit sufficient finite thresholds derived.\\
+Polynomial reset & PolynomialCoordinatePartition; SchmidtShortDualVector; PreparedLayerFreezing; NormalizedLayerScoreStep; ConstructLayerResetScales; PatchResetBudget & Degree partition induction, finite-cell score preservation, layer thresholds and primitive cost proved conditional on simultaneous monomial recurrence and normalized triangular freezing. Those two inner analytic/geometric constructions remain.\\
+Log-log reset & ResourceControlledPatchReset; ScoredPatchDensityStep & Independently proved exact ceiling-based cutoff, composed progression and log-log loss from the primitive.\\
+Terminal & FixedDensity/Conclusions; OrderedRemoval; RelativeSourceDensityParameter & Standard hypergraph-removal-to-cyclic-count and no-wrap transfer proved. Actual source-specific full ordered pattern removal proof not independently reconstructed.\\
+Density closure & SubquadraticRankPayment; UniformRelativePatchSource; DensityBoundFromInvariant & Full descending invariant and fixed-density contradiction proved given source contracts. Explicit outer all-$N$ prefactor derived; inner exponent/constants still existential.\\
+Reciprocal closure & Results/Reciprocal; UniformRelativePatchSource & Dyadic series implication independently proved; not a density proof in isolation.\\
+\hline
+\end{longtable}
+\normalsize
+The ledger \texttt{source-contracts.json} records exact source SHA-256, Git blob IDs, direct imports and line anchors for all cited source-contract families. The displayed proof marks its assumptions at the smallest interfaces reached in this reconstruction; it cannot be advertised as a complete independent proof of the 4,136-module claim. In particular checking declaration names, source hashes, finite examples or even the outer calculus is not a substitute for verifying the inner CRT/window, scalar/positive globalization, simultaneous monomial recurrence, normalized freezing and source-specific ordered removal. Nor is absence of a fresh replay evidence of a mathematical counterexample.
+
+\section*{Source and attribution}
+OpenAI, \href{https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6}{pinned Family 159 source}, Apache 2.0. The earlier private reconstruction map, independent dyadic bridge and scoped reset-obstruction appendix are complementary work. This document is original audit exposition and independently derived outer constant/adapter mathematics, not a reproduction of the upstream manuscript or an assertion of priority.
+\end{document}

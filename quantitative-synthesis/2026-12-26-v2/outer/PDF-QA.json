@@ -1,0 +1,13 @@
+{
+  "pdf_pages": 16,
+  "page_bounds_violations": [],
+  "pdf_sha256": "f2995dec0ee2be6554ed1dbeee28d51ef1a7640d6280e7fee8fdd0757b8ee3ec",
+  "overfull_hboxes": 0,
+  "underfull_hboxes": 0,
+  "embedded_files": 0,
+  "rendered_pages": 16,
+  "external_uris": [
+    "https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6",
+    "https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6"
+  ]
+}

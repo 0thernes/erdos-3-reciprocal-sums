@@ -1,0 +1,482 @@
+{
+  "pin": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "files": {
+    "Estimates/RelativePatchAmplification.lean": {
+      "blob": "421729372271107799c660ac908a0f31e064557c",
+      "sha256": "9872f38b5919391b377f45e9117ee13f487f403549c62f910176db41f6a54281",
+      "bytes": 26136
+    },
+    "Estimates/RelativePatchPositivePowerInduction.lean": {
+      "blob": "078de442f73e8acd1acdc32f2bc10b529fbef58f",
+      "sha256": "dd0348eb71b06e3ee4540ee212cdf8f94edfd976280d41e350a6171d0aeb2428",
+      "bytes": 48731
+    },
+    "Estimates/PreparedRelativePositivePassage.lean": {
+      "blob": "02e299ca9aceee95ada1301e4b6531a961f0118f",
+      "sha256": "4133401c2522464f9445bb54941697e554e1e6f46e9d21f62e7fa2961c1847e2",
+      "bytes": 43733
+    },
+    "Estimates/PreparedCanonicalInitializedRelativeSource.lean": {
+      "blob": "d9fd1fb82be6a7b024a5a6b99f585be2c9414c72",
+      "sha256": "ef4567aee133fbf6f1d8ee130e0567206115e256eb367ef2a964d383993a72bf",
+      "bytes": 66578
+    },
+    "Estimates/PreparedCanonicalInitializedRelativeSourceConclusion.lean": {
+      "blob": "27812d2e1fa479b3fd2fb83a4ea4d7abbf68334e",
+      "sha256": "351f2149b19dedb3e02181683ce9854cc5133d451819c863c2f87640aaf71e0b",
+      "bytes": 76386
+    },
+    "Estimates/RelativePatchSourceTestFinBounds.lean": {
+      "blob": "fee8c503758cb074daeba00134f19419105308cc",
+      "sha256": "5fd193ff8693e835ec7807d68755b30adcea6e6899d4401ddcc44944b8fd31df",
+      "bytes": 5247
+    },
+    "Estimates/PreparedFiniteNestedForwardCanonicalFixedCenterSource.lean": {
+      "blob": "dae9b989ad736dd731e7f0202f534136785a91f9",
+      "sha256": "aeeae5edf3fdf6fcf540cddb5e46a4042a81b340d6361a79df6f3a0744ef95f6",
+      "bytes": 103994
+    },
+    "Estimates/PreparedScalarFiniteScheduleCandidateDetection.lean": {
+      "blob": "f65ff75c1722737bf30cf89ed314eaa679e9e815",
+      "sha256": "4fbb2c25534bdf256b2450b5121fdb5f1dfc0a70f6b1c930719ff1d49cd4ca25",
+      "bytes": 43130
+    },
+    "Geometry/PreparedFullChartNativeDetection.lean": {
+      "blob": "0652255a906598274b89b5307f157e8595be16f2",
+      "sha256": "c3e558641011b7bce1e4de17088bf246c4809dffefbe5606a1cdc783bebc5538",
+      "bytes": 34514
+    },
+    "Estimates/AllocatedZeroLayerFixedCenterExcess.lean": {
+      "blob": "81f6b8dd0db9e0baec8446d2de2cf5f31aee6df8",
+      "sha256": "c7a0a824cf75209842bdb1d3f30223461018a13f1c467848e6a034e205ed2ba3",
+      "bytes": 21661
+    },
+    "Sampling/AllocatedExternalCandidateSamplerFamily.lean": {
+      "blob": "55d79281383e3370736acd1d36ad6ced006f94a0",
+      "sha256": "0d3e73ac49dea4ccecd3dd6c7f57c3e7b2164036308bde99f927c69a823ccaf4",
+      "bytes": 9641
+    },
+    "Probability/PreparedFullChartConditionalNativeDetectionSharedWidth.lean": {
+      "blob": "f1072a4f2bb675cb0c049532e19640a0cd7dbb1b",
+      "sha256": "aa0d7eccd1589e1450900b19a0baeaa75f251e1a1310e855b61dc017da50c941",
+      "bytes": 27566
+    },
+    "Estimates/PreparedFiniteScheduleCandidateDetection.lean": {
+      "blob": "a56f2eb6b0fa13d23d6e9e88506d7317d75e8201",
+      "sha256": "240c46ca3b201077bf1ffadc986b23e2a9a4a383f852384b73d3b96daf28c1fe",
+      "bytes": 25953
+    },
+    "Polynomial/PreparedUniformDegreeDirectMasterBudget.lean": {
+      "blob": "d355aab1d30ce2d8163c580df75d06a46344db7e",
+      "sha256": "e73bf81d0f4a9bc1d55bb9d148bc628dc876aca92bfbba743b6d5dcf614a4bcc",
+      "bytes": 51851
+    },
+    "Estimates/PreparedReadyPaddedRelativeInitialization.lean": {
+      "blob": "dc1504da7cfa59ca1c186b9852357e27789d6864",
+      "sha256": "83c5e2f8da8ab88350feae9526e16589dd3ae1074886af6c08f763f9238a7c01",
+      "bytes": 39821
+    },
+    "Estimates/AllocatedProductivePaddedRelativeInitialization.lean": {
+      "blob": "509038927c4c82e04dbc9155b0aa2a79440d3a66",
+      "sha256": "ebd53d4136b1b5cab5e99d81745eaee1502538f94a98e4b9cee850fc1de82155",
+      "bytes": 33216
+    },
+    "Estimates/PreparedRelativePositiveNativeRuleCanonical.lean": {
+      "blob": "63f8e18ec6daa52a93f768805680fbe83e772579",
+      "sha256": "86a3c93a3d7ded836a8fb174cd34f12cea9f65dc785849e2ff6b77540849ee23",
+      "bytes": 50257
+    },
+    "Polynomial/AllocatedZeroLayerDegreeScalarConclusion.lean": {
+      "blob": "d6e83cc696f9ed01387b6d5b95faeec637bad804",
+      "sha256": "7eb621f4a219cd09e676acf4ea869aa175cbc2dad4dac234f8de72d619b051cf",
+      "bytes": 32765
+    },
+    "Sampling/PreparedRelativePositiveForecastSource.lean": {
+      "blob": "ef7c74c9fddb65a491a905695b741b8425d76235",
+      "sha256": "e06dcad365b4e28c4be8a336ef43bee0bc2bf01ff86748047efb15e11f236192",
+      "bytes": 7078
+    },
+    "Estimates/PreparedScalarNestedPowerDetection.lean": {
+      "blob": "20907180e56e46d526c3c339da277085bd9e1b55",
+      "sha256": "611a8e4c25b0bdb354c3956f448c6831ff275dca655f90ef64f067d93d75e9f3",
+      "bytes": 35553
+    },
+    "Estimates/PreparedSourceGeometryNormalizedPatchConclusion.lean": {
+      "blob": "211d5e7e70c05d2b3d1067c85a5624d1dd9dcc9f",
+      "sha256": "78c8e9d83269df1b80b9ea4f32987e04fa4ca9f532abaaf8547e44c0589442c3",
+      "bytes": 69232
+    },
+    "Sampling/AllocatedRetainedActualForecastFactory.lean": {
+      "blob": "49b00d5073bc903bc1e1d179410cde8ce720ca6c",
+      "sha256": "2372474ad0f25fb9dcd1b98fb655475be7486f0567f17c19b8f5cc2dbc180134",
+      "bytes": 15140
+    },
+    "Estimates/PreparedActualShearPatchEndpoint.lean": {
+      "blob": "243953d66b816c5dfcdff33e52f530df68c58ece",
+      "sha256": "9f0f19a78a5f16a3c7969b76ebb03f3b1ecb27e4bd6336736b09c50a81d9960a",
+      "bytes": 18031
+    },
+    "Linear/RelativeActualRankBudget.lean": {
+      "blob": "2f54627f0ea677a304c6543f63ea1b63f5bb19d4",
+      "sha256": "92208267b8b73539c0aa2a8f0b469ad8f5983f18f76f89dca661c83be56c3885",
+      "bytes": 1099
+    }
+  },
+  "declarations": [
+    {
+      "path": "Estimates/RelativePatchAmplification.lean",
+      "declaration": "RelativePatchSliceConclusion",
+      "line": 34,
+      "named_calls": {},
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/RelativePatchAmplification.lean#L34"
+    },
+    {
+      "path": "Estimates/RelativePatchAmplification.lean",
+      "declaration": "RelativePatchInductionRule",
+      "line": 53,
+      "named_calls": {},
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/RelativePatchAmplification.lean#L53"
+    },
+    {
+      "path": "Estimates/RelativePatchPositivePowerInduction.lean",
+      "declaration": "PreparedRelativePatchPowerPassage",
+      "line": 723,
+      "named_calls": {},
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/RelativePatchPositivePowerInduction.lean#L723"
+    },
+    {
+      "path": "Estimates/RelativePatchPositivePowerInduction.lean",
+      "declaration": "exists_relativePatchFinPositivePower_of_prepared",
+      "line": 772,
+      "named_calls": {
+        "exists_lowest_weight_early_late_preparation": 782
+      },
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/RelativePatchPositivePowerInduction.lean#L772"
+    },
+    {
+      "path": "Estimates/RelativePatchPositivePowerInduction.lean",
+      "declaration": "exists_lowest_weight_early_late_preparation",
+      "line": 600,
+      "named_calls": {},
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/RelativePatchPositivePowerInduction.lean#L600"
+    },
+    {
+      "path": "Estimates/PreparedRelativePositivePassage.lean",
+      "declaration": "exists_preparedRelativePatchPowerPassage",
+      "line": 217,
+      "named_calls": {
+        "exists_preparedCanonicalInitializedRelativeSource": 505,
+        "degreeGlobalizationAt_of_preparedRelativePositiveSource_canonical": 556,
+        "preparedRelativePositiveForecastSource": 611,
+        "relativePatchSliceConclusion_of_prepared_source_geometry": 646,
+        "preparedRelative_padded_input": 433,
+        "preparedRelativeFinalEnvelope_ready_requirements": 491,
+        "preparedRelativeFinalExtraction_side_floor": 329
+      },
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/PreparedRelativePositivePassage.lean#L217"
+    },
+    {
+      "path": "Estimates/PreparedCanonicalInitializedRelativeSource.lean",
+      "declaration": "exists_preparedCanonicalInitializedRelativeSource",
+      "line": 886,
+      "named_calls": {
+        "exists_preparedCanonicalInitializedRelativeSource_of_data": 973
+      },
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/PreparedCanonicalInitializedRelativeSource.lean#L886"
+    },
+    {
+      "path": "Estimates/PreparedCanonicalInitializedRelativeSource.lean",
+      "declaration": "exists_preparedCanonicalInitializedRelativeSource_of_data",
+      "line": 761,
+      "named_calls": {
+        "preparedCanonicalInitializedRelativeSourceDataProof": 849
+      },
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/PreparedCanonicalInitializedRelativeSource.lean#L761"
+    },
+    {
+      "path": "Estimates/PreparedCanonicalInitializedRelativeSource.lean",
+      "declaration": "preparedCanonicalInitializedRelativeSourceDataProof",
+      "line": 625,
+      "named_calls": {
+        "preparedCanonicalInitializedRelativeSourceCore": 721
+      },
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/PreparedCanonicalInitializedRelativeSource.lean#L625"
+    },
+    {
+      "path": "Estimates/PreparedCanonicalInitializedRelativeSource.lean",
+      "declaration": "preparedCanonicalInitializedRelativeSourceCore",
+      "line": 460,
+      "named_calls": {
+        "exists_preparedFiniteNestedInitializedRelativeSource_fullScalars": 590
+      },
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/PreparedCanonicalInitializedRelativeSource.lean#L460"
+    },
+    {
+      "path": "Estimates/PreparedCanonicalInitializedRelativeSourceConclusion.lean",
+      "declaration": "exists_preparedFiniteNestedInitializedRelativeSource_fullScalars",
+      "line": 313,
+      "named_calls": {
+        "relativePatchSourceTest_fin_productive_data_of_box": 584,
+        "exists_preparedFiniteNestedForwardCompleteFixedCenterSource_fullScalars": 588,
+        "exists_normalizedProblem_of_preparedReady_relative_induction": 606
+      },
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/PreparedCanonicalInitializedRelativeSourceConclusion.lean#L313"
+    },
+    {
+      "path": "Estimates/PreparedCanonicalInitializedRelativeSourceConclusion.lean",
+      "declaration": "exists_preparedFiniteNestedForwardCompleteFixedCenterSource_fullScalars",
+      "line": 15,
+      "named_calls": {
+        "exists_preparedFiniteNestedForwardCanonicalFixedCenterSource": 246,
+        "exists_preparedFiniteNestedDegreeSourceProfile_of_exponent_fullScalars": 287
+      },
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/PreparedCanonicalInitializedRelativeSourceConclusion.lean#L15"
+    },
+    {
+      "path": "Estimates/RelativePatchSourceTestFinBounds.lean",
+      "declaration": "relativePatchSourceTest_fin_productive_data_of_box",
+      "line": 97,
+      "named_calls": {},
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/RelativePatchSourceTestFinBounds.lean#L97"
+    },
+    {
+      "path": "Estimates/PreparedFiniteNestedForwardCanonicalFixedCenterSource.lean",
+      "declaration": "exists_preparedFiniteNestedForwardCanonicalFixedCenterSource",
+      "line": 1034,
+      "named_calls": {
+        "exists_preparedFiniteNestedForwardProductiveFixedCenterSource": 1255
+      },
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/PreparedFiniteNestedForwardCanonicalFixedCenterSource.lean#L1034"
+    },
+    {
+      "path": "Estimates/PreparedFiniteNestedForwardCanonicalFixedCenterSource.lean",
+      "declaration": "exists_preparedFiniteNestedForwardProductiveFixedCenterSource",
+      "line": 656,
+      "named_calls": {
+        "exists_preparedFiniteScheduleProductiveFixedCenterSource": 995
+      },
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/PreparedFiniteNestedForwardCanonicalFixedCenterSource.lean#L656"
+    },
+    {
+      "path": "Estimates/PreparedFiniteNestedForwardCanonicalFixedCenterSource.lean",
+      "declaration": "exists_preparedFiniteScheduleProductiveFixedCenterSource",
+      "line": 502,
+      "named_calls": {
+        "exists_preparedFiniteScheduleFixedCenterSource": 615,
+        "preparedCenteredProductiveGoodCenter_with_ready": 637
+      },
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/PreparedFiniteNestedForwardCanonicalFixedCenterSource.lean#L502"
+    },
+    {
+      "path": "Estimates/PreparedScalarFiniteScheduleCandidateDetection.lean",
+      "declaration": "exists_preparedFiniteScheduleFixedCenterSource",
+      "line": 381,
+      "named_calls": {
+        "preparedFiniteScheduleLocalCandidateDetection": 487,
+        "prepared_conditional_excess": 495
+      },
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/PreparedScalarFiniteScheduleCandidateDetection.lean#L381"
+    },
+    {
+      "path": "Estimates/PreparedScalarFiniteScheduleCandidateDetection.lean",
+      "declaration": "preparedFiniteScheduleLocalCandidateDetection",
+      "line": 33,
+      "named_calls": {
+        "preparedModularGeneralConditionalDetectionFreeTrimSharedWidth_of_direct": 88,
+        "exists_allocatedExternalCandidateSamplerFamily_nativeDetection": 98,
+        "Subsingleton.elim": 107
+      },
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/PreparedScalarFiniteScheduleCandidateDetection.lean#L33"
+    },
+    {
+      "path": "Geometry/PreparedFullChartNativeDetection.lean",
+      "declaration": "SampledSliceNativeDetection",
+      "line": 103,
+      "named_calls": {},
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Geometry/PreparedFullChartNativeDetection.lean#L103"
+    },
+    {
+      "path": "Estimates/AllocatedZeroLayerFixedCenterExcess.lean",
+      "declaration": "NativeDetection",
+      "line": 44,
+      "named_calls": {},
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/AllocatedZeroLayerFixedCenterExcess.lean#L44"
+    },
+    {
+      "path": "Sampling/AllocatedExternalCandidateSamplerFamily.lean",
+      "declaration": "AllocatedExternalCandidateSamplerFamily",
+      "line": 143,
+      "named_calls": {},
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Sampling/AllocatedExternalCandidateSamplerFamily.lean#L143"
+    },
+    {
+      "path": "Probability/PreparedFullChartConditionalNativeDetectionSharedWidth.lean",
+      "declaration": "preparedModularGeneralConditionalDetectionFreeTrimSharedWidth_of_direct",
+      "line": 162,
+      "named_calls": {
+        "exists_subtractive_constant_center": 191,
+        "allocatedOriginalPathLaw_subtractConstant_eq_centered": 230,
+        "shiftConstant": 246
+      },
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Probability/PreparedFullChartConditionalNativeDetectionSharedWidth.lean#L162"
+    },
+    {
+      "path": "Estimates/PreparedFiniteScheduleCandidateDetection.lean",
+      "declaration": "preparedFiniteScheduleGeometryDirectSource",
+      "line": 57,
+      "named_calls": {
+        "preparedUniformDegreeDirectSource_of_geometry": 95
+      },
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/PreparedFiniteScheduleCandidateDetection.lean#L57"
+    },
+    {
+      "path": "Polynomial/PreparedUniformDegreeDirectMasterBudget.lean",
+      "declaration": "preparedUniformDegreeDirectSource_of_geometry",
+      "line": 567,
+      "named_calls": {
+        "preparedModularGeneralDirectDetectionFreeTrimSharedWidthInterface_of_geometry": 633
+      },
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Polynomial/PreparedUniformDegreeDirectMasterBudget.lean#L567"
+    },
+    {
+      "path": "Estimates/PreparedReadyPaddedRelativeInitialization.lean",
+      "declaration": "exists_normalizedProblem_of_preparedReady_relative_induction",
+      "line": 285,
+      "named_calls": {
+        "exists_normalizedProblem_of_productive_padded_relative_induction": 362
+      },
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/PreparedReadyPaddedRelativeInitialization.lean#L285"
+    },
+    {
+      "path": "Estimates/AllocatedProductivePaddedRelativeInitialization.lean",
+      "declaration": "exists_normalizedProblem_of_productive_padded_relative_induction",
+      "line": 462,
+      "named_calls": {},
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/AllocatedProductivePaddedRelativeInitialization.lean#L462"
+    },
+    {
+      "path": "Estimates/PreparedRelativePositiveNativeRuleCanonical.lean",
+      "declaration": "degreeGlobalizationAt_of_preparedRelativePositiveSource_canonical",
+      "line": 792,
+      "named_calls": {
+        "exists_degreeGlobalizationAt_of_complete_nested_source_data": 840
+      },
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/PreparedRelativePositiveNativeRuleCanonical.lean#L792"
+    },
+    {
+      "path": "Estimates/PreparedRelativePositiveNativeRuleCanonical.lean",
+      "declaration": "exists_degreeGlobalizationAt_of_complete_nested_source_data",
+      "line": 441,
+      "named_calls": {},
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/PreparedRelativePositiveNativeRuleCanonical.lean#L441"
+    },
+    {
+      "path": "Polynomial/AllocatedZeroLayerDegreeScalarConclusion.lean",
+      "declaration": "DegreeGlobalizationAt",
+      "line": 122,
+      "named_calls": {},
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Polynomial/AllocatedZeroLayerDegreeScalarConclusion.lean#L122"
+    },
+    {
+      "path": "Polynomial/AllocatedZeroLayerDegreeScalarConclusion.lean",
+      "declaration": "degreeGlobalizationAt_zero",
+      "line": 148,
+      "named_calls": {
+        "conclusion_stepZero": 152
+      },
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Polynomial/AllocatedZeroLayerDegreeScalarConclusion.lean#L148"
+    },
+    {
+      "path": "Sampling/PreparedRelativePositiveForecastSource.lean",
+      "declaration": "preparedRelativePositiveForecastSource",
+      "line": 32,
+      "named_calls": {
+        "preparedRelativePositiveTerminalDetection": 101,
+        "fixedCenter_forecast_source_bounds": 108
+      },
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Sampling/PreparedRelativePositiveForecastSource.lean#L32"
+    },
+    {
+      "path": "Estimates/PreparedScalarNestedPowerDetection.lean",
+      "declaration": "preparedRelativePositiveTerminalDetection",
+      "line": 228,
+      "named_calls": {},
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/PreparedScalarNestedPowerDetection.lean#L228"
+    },
+    {
+      "path": "Estimates/PreparedSourceGeometryNormalizedPatchConclusion.lean",
+      "declaration": "relativePatchSliceConclusion_of_prepared_source_geometry",
+      "line": 721,
+      "named_calls": {
+        "relativePatchSliceConclusion_of_normalized_ready": 902
+      },
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/PreparedSourceGeometryNormalizedPatchConclusion.lean#L721"
+    },
+    {
+      "path": "Estimates/PreparedSourceGeometryNormalizedPatchConclusion.lean",
+      "declaration": "relativePatchSliceConclusion_of_normalized_ready",
+      "line": 508,
+      "named_calls": {
+        "exists_allocatedRetainedActualForecastFactory": 623,
+        "relativePatchSliceConclusion_of_normalized_prepared_degreeRule": 632,
+        "relative_actual_rank_reconstruction_le": 654
+      },
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/PreparedSourceGeometryNormalizedPatchConclusion.lean#L508"
+    },
+    {
+      "path": "Estimates/PreparedSourceGeometryNormalizedPatchConclusion.lean",
+      "declaration": "relativePatchSliceConclusion_of_normalized_prepared_degreeRule",
+      "line": 298,
+      "named_calls": {
+        "normalizedShearDegreeConclusion": 385,
+        "relativePatchSliceConclusion_of_actual_prepared_candidate": 408
+      },
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/PreparedSourceGeometryNormalizedPatchConclusion.lean#L298"
+    },
+    {
+      "path": "Estimates/PreparedSourceGeometryNormalizedPatchConclusion.lean",
+      "declaration": "relativePatchSliceConclusion_of_actual_prepared_candidate",
+      "line": 84,
+      "named_calls": {
+        "exists_actual_shear_buffered_forecast_score": 181,
+        "relativePatchSliceConclusion_of_prepared_shear_score": 199
+      },
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/PreparedSourceGeometryNormalizedPatchConclusion.lean#L84"
+    },
+    {
+      "path": "Sampling/AllocatedRetainedActualForecastFactory.lean",
+      "declaration": "exists_allocatedRetainedActualForecastFactory",
+      "line": 176,
+      "named_calls": {},
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Sampling/AllocatedRetainedActualForecastFactory.lean#L176"
+    },
+    {
+      "path": "Estimates/PreparedActualShearPatchEndpoint.lean",
+      "declaration": "relativePatchSliceConclusion_of_prepared_shear_score",
+      "line": 278,
+      "named_calls": {
+        "relativePatchSliceConclusion_of_prepared_determining_score": 322
+      },
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/PreparedActualShearPatchEndpoint.lean#L278"
+    },
+    {
+      "path": "Estimates/PreparedActualShearPatchEndpoint.lean",
+      "declaration": "relativePatchSliceConclusion_of_prepared_determining_score",
+      "line": 113,
+      "named_calls": {
+        "determiningRecoveryData": 164,
+        "relativePatchSliceConclusion_of_numerical_retained_forecast_score": 175
+      },
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Estimates/PreparedActualShearPatchEndpoint.lean#L113"
+    },
+    {
+      "path": "Linear/RelativeActualRankBudget.lean",
+      "declaration": "relative_actual_rank_reconstruction_le",
+      "line": 9,
+      "named_calls": {},
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Linear/RelativeActualRankBudget.lean#L9"
+    }
+  ],
+  "named_calls": 47,
+  "note": "Exact source byte match and lexical call locators, NOT elaborated proof-term dependency graph or kernel validation."
+}

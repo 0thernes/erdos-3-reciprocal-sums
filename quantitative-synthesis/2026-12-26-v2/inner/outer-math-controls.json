@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "hypergraph_map_tuples": 34465,
+  "diagonal_edge_disjoint_tuples": 5597,
+  "no_wrap_AP_controls": 210356,
+  "partition_exponent_controls": 6552,
+  "reset_scale_exponent_controls": 1584,
+  "gain_controls": 175,
+  "scope": "Finite exact independent checks of outer identities, not the analytic theorem contracts"
+}

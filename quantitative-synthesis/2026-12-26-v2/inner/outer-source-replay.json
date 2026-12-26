@@ -1,0 +1,220 @@
+{
+  "status": "PASS",
+  "source_commit": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "source_objects": 35,
+  "declaration_anchors": 112,
+  "all_git_sha1_and_sha256_equal": true,
+  "sources": [
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Model.lean",
+      "git_blob": "156947ed5e96871e0d5eb7eba8293971cffc0d16",
+      "sha256": "35a9de981b6ca7c218f86848167e3c369d37474653f966a2c716bf822ff2101e",
+      "anchors": 6
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Results/Conclusions.lean",
+      "git_blob": "ca90287d54ff26e7a16e531b342974726f369327",
+      "sha256": "db1b84d9dfc899abaf754be06c83fe99bc999d29556b6d3ef431b3607c89d603",
+      "anchors": 4
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Estimates/RelativePatchAmplification.lean",
+      "git_blob": "421729372271107799c660ac908a0f31e064557c",
+      "sha256": "9872f38b5919391b377f45e9117ee13f487f403549c62f910176db41f6a54281",
+      "anchors": 9
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Geometry/RelativePatchFiniteCoordinateReduction.lean",
+      "git_blob": "ba199b0219fff9495c20195432b4043e9cd67b69",
+      "sha256": "fbaeec45f2dd21eb06aea299d3c9a979332ef2040d567cf9554322b6d2f25fe3",
+      "anchors": 2
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Estimates/RelativePatchScalarBaseFin.lean",
+      "git_blob": "aa594eb92a09b586f3568673b6368cdae35a018c",
+      "sha256": "f9b72078095db3a3b14dc8a2421b3ecb51568e6d6062d0159294f86da2bcbb5c",
+      "anchors": 1
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Estimates/PreparedRelativePositivePassage.lean",
+      "git_blob": "02e299ca9aceee95ada1301e4b6531a961f0118f",
+      "sha256": "4133401c2522464f9445bb54941697e554e1e6f46e9d21f62e7fa2961c1847e2",
+      "anchors": 1
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Estimates/RelativePatchPositivePowerInduction.lean",
+      "git_blob": "078de442f73e8acd1acdc32f2bc10b529fbef58f",
+      "sha256": "dd0348eb71b06e3ee4540ee212cdf8f94edfd976280d41e350a6171d0aeb2428",
+      "anchors": 6
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Lattices/ProductiveAbsoluteCRTPatches.lean",
+      "git_blob": "f01367ec2f01d02b1b64ba309642ef4209df18fe",
+      "sha256": "daf6bcfd3e4c7607f2d86cad660b6506bf817c5abcf237394a81de3d660509b6",
+      "anchors": 1
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Polynomial/AbsoluteCRTPolynomialPatch.lean",
+      "git_blob": "5808537423e1b1b9752e573ace97245744e527e8",
+      "sha256": "673ee5aacd186667afee68b122feffe66f100e2bf6220f6c099ac1280ec14825",
+      "anchors": 1
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Estimates/RelativeAmplificationDiscount.lean",
+      "git_blob": "c18a6d3c3f9979f474be5a7ea29145d01d7bf886",
+      "sha256": "6306631f06b7079151020e08578df122843dd2a391f0e93226d9cb3d44ea5a98",
+      "anchors": 1
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Estimates/AmplificationFinalCostGrowth.lean",
+      "git_blob": "9c2ff2520bd4e8bf145750b785627403fdb3d255",
+      "sha256": "4c4c60d4f3dd89d53cb833820a0bf7aebeb5e3782a3e9ae1faed9356a7b79dac",
+      "anchors": 7
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Probability/LowDensityAmplification.lean",
+      "git_blob": "2ba819f441e7b02f9f74fcf8e1b46a7b58a4274d",
+      "sha256": "2b031713963f5d6d040392e369d9c6d1dcb7159e4b1e686ca1c31c55b621eb64",
+      "anchors": 5
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Dynamics/RelativePatchAmplificationIteration.lean",
+      "git_blob": "d4edbff61729493f71ba3511b5922cd009713599",
+      "sha256": "e8e0635724a03ed4f38a72e145a9652c5687ba41ee7f53de9abed7893859fd4d",
+      "anchors": 1
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Linear/AmplificationSourceRankBudget.lean",
+      "git_blob": "a9411cf659917310c1e3f3040114770ae74e527e",
+      "sha256": "e2a31f849c6b1ee92ef136c06a6b7c8d5a65b9cf23ca6de35fe152a8a88887b3",
+      "anchors": 2
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Dynamics/AmplificationSourceResourceBudget.lean",
+      "git_blob": "69fefb8f594b9bbfc26a6236251077345c8e9969",
+      "sha256": "d0479cbbd212cdbc507fec2d3c655e03d8b87fe28c5cae62e172c04bf58b9cbf",
+      "anchors": 2
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Probability/RelativeSourceDensityParameter.lean",
+      "git_blob": "bcb4c8eafd7b37db67f8269e8dadca6caff84e76",
+      "sha256": "72bb5da184b4acf018b55450e9afc148e56c46c3deb129e235b3acd7c768a182",
+      "anchors": 11
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Sampling/ScoredPatchDensityStep.lean",
+      "git_blob": "a6f7ea21c55e2a7a28e89d6ddd9785f3c59b37ad",
+      "sha256": "016e5e6c91d35ea0f78b946fba9648b492c6a7dfb015a6111553537989057281",
+      "anchors": 1
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Dynamics/ResourceControlledPatchReset.lean",
+      "git_blob": "5c7a022621e45e49dae7126df11fee3b001fc747",
+      "sha256": "34b272925cf59b4c3378086d11047cfe1ba53bf647e749c89d8307634d4d0378",
+      "anchors": 1
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Dynamics/PatchIterationBudget.lean",
+      "git_blob": "1c9d72a2d086aabc2a7c48c75db7af5652b3de4d",
+      "sha256": "c33339473445b227631c604ed68a9f7f94ae90f627d0f3342f92af75d1c3ec02",
+      "anchors": 2
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Linear/SubquadraticRankPayment.lean",
+      "git_blob": "bac6cfd591d8834e79ca5d9c3706c6130a3597f8",
+      "sha256": "4ae930c160d75ce808bebb8579a41d4171b4145ca036619ff6965f5dee04abab",
+      "anchors": 2
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Estimates/UniformRelativePatchSource.lean",
+      "git_blob": "fd3a2e4a24489c8e8c3f9b0c7f382189aac9fc84",
+      "sha256": "df57df35f6186e109d3b83e3b423ab6ff8bb61901fb5b292cea1f132bb5d2d55",
+      "anchors": 13
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Probability/DensityBoundFromInvariant.lean",
+      "git_blob": "94d8d98803989ba5a97c7e355651cafe4b8062e8",
+      "sha256": "60af7f97aa4f6dd3b07fad6832f0039313f1a8ff9b20b69f3fd23b37c5ec3451",
+      "anchors": 2
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Estimates/ZeroBasedExtremalSet.lean",
+      "git_blob": "ea6121a9cbdf2e5f5b5e686e8d591af6c47d8189",
+      "sha256": "b010d6dcdc57cbbfe09ab7c84632a2707df2ff58e61a702fe0e82e4dc8a3c618",
+      "anchors": 1
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Results/Reciprocal.lean",
+      "git_blob": "6d409180f59a99ad2d3418a03269c48200109fd2",
+      "sha256": "c96f909b4e6a41466ef6e758b28848841453923bfdfc38c349a2e1f835ec5341",
+      "anchors": 4
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Polynomial/PolynomialPatchDensityIncrement.lean",
+      "git_blob": "50e8c924c348fe80df4ac755fc4529b39987ce94",
+      "sha256": "ef0d3537a4a25ea43df1275cfaf4e073d13b1f0aedfbf9b8b4b4671e9fb42af2",
+      "anchors": 1
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Polynomial/PolynomialProductReset.lean",
+      "git_blob": "154478b7bb7053d061814ce9897c0ab61b990ac7",
+      "sha256": "b2032bb602f060a84fc36ab7d5681978471758ba2ef17b4a50decae192482539",
+      "anchors": 1
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Dynamics/PatchResetBudget.lean",
+      "git_blob": "dc7a488a98b7586a1dd162d88dcbf2f3b4c14e95",
+      "sha256": "842217c3370f8a145920375030ac33f568c11b27ae7dea4eae64247f0f1b86be",
+      "anchors": 1
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Dynamics/ConstructLayerResetScales.lean",
+      "git_blob": "55145ab87651f20c0089575dc376f467c30f12bc",
+      "sha256": "caeb79e808f51760bb9497aec19348044db99289d282237789d35764ad056fb2",
+      "anchors": 6
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Geometry/UniformCoordinatePartition.lean",
+      "git_blob": "ae6c46cd523038b7d9495c8afd907e91acac477e",
+      "sha256": "18e7a60c942a6fc86bbfc789a412f473b7631f1e5ce50ec7dc29e2b4095da619",
+      "anchors": 2
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Polynomial/PolynomialCoordinatePartition.lean",
+      "git_blob": "f8e81848aff755374040eca2ac4d7473403d39fa",
+      "sha256": "2daa92b8c61adf472cef75db96c42a3bf8ec6941c347d771036a9b08cc6b5962",
+      "anchors": 6
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Polynomial/SchmidtShortDualVector.lean",
+      "git_blob": "30731b8e56d626c770836d53a353c5045d23c02c",
+      "sha256": "deb7a55ff23acd1333474192e83e36fcb67b446215d762f9b0f6f238144b51fa",
+      "anchors": 2
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Estimates/PreparedLayerFreezing.lean",
+      "git_blob": "b684db3696c299b915b9364804f35123d5392603",
+      "sha256": "ead7489a10c97989dd2e273f0c2c0e231e5372d69cf7478b9113f7dddad5c399",
+      "anchors": 1
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/Sampling/NormalizedLayerScoreStep.lean",
+      "git_blob": "e70781db9bd5d1075550194a16cba9f89b4a7c47",
+      "sha256": "8d2327e53d902548e5be19abc4008dd5c913ef3ec4b6cdff5f07c98b1093fd2b",
+      "anchors": 2
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/FixedDensity/Conclusions.lean",
+      "git_blob": "10263d1ddf8933a0020f9e94cc0a7b938210a3f0",
+      "sha256": "1b907b3e1cb196bf1bb17a1ef14767a9f96ac2b7642cd04c31d9db76fefb20d4",
+      "anchors": 2
+    },
+    {
+      "path": "lean/OAI/Combinatorics/Progressions/FixedDensity/OrderedRemoval.lean",
+      "git_blob": "c1df18c4e7c994b636814f251354c6e146ebd91f",
+      "sha256": "2ff1e31dfe37f5a92d2544ec0c68d5e7e6eec783b04dcd7f208c28811061bb3a",
+      "anchors": 2
+    }
+  ],
+  "scope": "Pinned immutable object bytes and declaration locators. No Lean replay."
+}
