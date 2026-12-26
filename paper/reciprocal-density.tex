@@ -1,0 +1,142 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\N}{\mathbb N}
+\title{Reciprocal sums, extremal densities and local periodic avoidance}
+\author{Alexander S. Donahue}
+\date{26 December 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}
+We review the classical dyadic summability criterion for Erd\H{o}s
+Problem 3. We give a separated-interval converse, finite harmonic
+comparison and periodic-density reformulation. The companion Lean proof
+derives the reciprocal conclusion from a stated density premise.
+We do not establish that premise or a new solution of the problem.
+\end{abstract}
+\maketitle
+\section{Setting}
+For fixed integer $k\ge3$, let $r_k(N)$ be the maximum size of a subset of
+$[1,N]\cap\N$ containing no $k$-term arithmetic progression with positive
+integer common difference. Set $a_j=r_k(2^j)/2^j$. Partitioning an interval
+of length $2N$ into two intervals of length $N$ gives $r_k(2N)\le2r_k(N)$,
+hence $(a_j)$ is nonincreasing. The following equivalence is classical;
+see Green--Tao \cite{gt}, citing Tao--Vu \cite{tv}.
+\begin{theorem}
+For fixed $k\ge3$, every $k$-progression-free subset of the positive
+integers has a convergent reciprocal sum if and only if
+$\sum_{j\ge0}a_j<\infty$.
+\end{theorem}
+\begin{proof}
+If $A$ is $k$-progression-free, its block in
+$[2^j,2^{j+1}-1]$ has at most $r_k(2^j)$ elements, each contributing
+at most $2^{-j}$. Thus summability is sufficient.
+
+Conversely, if $\sum a_j$ diverges, so does $\sum a_{2j}$ by monotonicity.
+Write $M_j=4^j$ and let $I_j=[2M_j,3M_j-1]$. Suppose a proper
+three-term progression $x<y<z$ crosses these intervals, with $z\in I_j$
+the highest interval. Necessarily $j\ge1$. Earlier intervals are at
+most $3M_j/4-1$. If $y$ is earlier, then $2y<2M_j\le z<x+z$.
+If $y\in I_j$ but $x$ earlier, then $z-y\le M_j-1$, so
+$x=y-(z-y)\ge M_j+1$, again impossible. Any crossing $k$-term
+progression contains a crossing consecutive triple. In each $I_j$ take a
+translate of a maximum $k$-progression-free subset of $[1,M_j]$.
+The union is $k$-progression-free and its reciprocal sum is bounded below by
+$\frac13\sum_j r_k(M_j)/M_j=\infty$.
+\end{proof}
+Taking all fixed $k$ gives exactly the reciprocal-sum question in
+Erd\H{o}s Problem 3 \cite{e3}; finite tests cannot establish its density premise.
+\section{Finite comparisons}
+Let $H_k(N)$ be the maximum reciprocal mass of a $k$-progression-free
+subset of $[1,N]$ and $S_k(N)=\sum_{j=0}^{\lfloor\log_2N\rfloor} a_j$.
+\begin{theorem}
+For every $N\ge1$ and $k\ge3$,
+$S_k(N)/12\le H_k(N)\le S_k(N)$.
+\end{theorem}
+\begin{proof}
+The upper bound is the preceding block argument, including the final
+possibly incomplete block. For $N\ge2$ take the largest $J\ge0$ with
+$3\cdot4^J-1\le N$. The separated construction gives
+$H_k(N)\ge\frac13\sum_{j=0}^J a_{2j}$. Since $N<12\cdot4^J<2^{2J+4}$,
+monotonicity gives
+$S_k(N)\le2\sum_{j=0}^{J+1}a_{2j}\le4\sum_{j=0}^Ja_{2j}$.
+At $N=1$ both sides follow from $H_k(1)=a_0=1$.
+\end{proof}
+\section{Local periodic avoidance (D-flow)}
+For integer $D\ge0$, define $\beta_k(D)$ as the supremum of densities
+of periodic subsets of $\mathbb Z$ avoiding proper $k$-progressions with
+positive step at most $D$. This function is nonincreasing.
+\begin{theorem}
+For $D_N=\lfloor(N-1)/(k-1)\rfloor$ and each $N\ge1$,
+\[
+ \beta_k(D_N)\le \frac{r_k(N)}N
+ \le\left(1+\frac{D_N}{N}\right)\beta_k(D_N).
+\]
+Consequently the reciprocal property is equivalent to
+\[\sum_{D\ge1}\beta_k(D)/D<\infty.\]
+\end{theorem}
+\begin{proof}
+In any periodic admissible set, every consecutive interval of length $N$
+contains at most $r_k(N)$ points, since every possible proper
+$k$-progression there has step at most $D_N$.
+Average over shifts through a full period and take the supremum.
+For the converse, repeat a maximal admissible interval set of length
+$N$ separated by $D_N$ empty sites. A progression with step at most $D_N$
+cannot jump between occupied blocks, whose nearest endpoints are
+$D_N+1$ apart. Its density is $r_k(N)/(N+D_N)$, proving the claim.
+For $N=2^j\ge2k$, one has
+$N/[2(k-1)]\le D_N\le N$ and $1+D_N/N\le3/2$.
+If $L=\lceil\log_2(2(k-1))\rceil$, monotonicity gives
+$\beta_k(2^j)\le\beta_k(D_N)\le\beta_k(2^{j-L})$ for large $j$.
+Hence $\sum_j a_j$ and $\sum_j\beta_k(2^j)$ have equivalent convergence.
+Finally,
+\[
+ \tfrac12\beta_k(2^{j+1})\le
+ \sum_{D=2^j}^{2^{j+1}-1}\frac{\beta_k(D)}D\le\beta_k(2^j),
+\]
+which proves the assertion. In particular no finite periodic calculation
+can certify summability without justified control of all large cutoffs.
+\end{proof}
+\section{Conditional density premise and formal scope}
+The accompanying independent Lean proof supplies the forward implication
+under the eventual finite-bound hypothesis
+\[
+ r_k(N)\le C N\exp[-c(\log\log N)^{1+\eta}],
+ \qquad C\ge0,\quad c,\eta>0.
+\]
+Indeed $c(\log t)^\eta\ge2$ eventually, where $t=j\log2$ tends to
+infinity, so $a_j\le C t^{-2}$ eventually. This is summable.
+The three pinned Lean modules establish the dyadic partial-sum bound,
+the decay summability and the exact subtype conversion from the reciprocal
+indicator to the sum indexed by the set, culminating in existence of a
+positive-step $k$-term progression for any positive-integer set of divergent
+reciprocal sum. Eleven named proof endpoints were audited and a fresh
+recursive kernel replay completed. The analytic density premise is not
+proved by these Lean modules. See OpenAI Family 159 \cite{oai} for the
+distinct upstream result; our proof does not copy or independently rebuild
+that source.
+
+Erd\H{o}s Problem 142 \cite{e142} and Tao 4c concern finer asymptotics of
+$r_3(N)$. For example an upper bound
+$r_k(N)\le C N/(\log N)^{1+\epsilon}$, valid eventually for fixed $k$
+and $\epsilon>0$, would suffice for the reciprocal conclusion at that $k$.
+A construction lower bound on $r_3(N)$ does not establish this upper
+direction, and the general problem requires every fixed $k$.
+The M03 frontier concerning bounds for $r_4$ is relevant to the $k=4$
+case, not a substitute for the unrestricted claim. No new density-rate,
+peer-review or mathematical-priority assertion is made.
+\begin{thebibliography}{9}
+\bibitem{gt} B. Green and T. Tao, \emph{New bounds for Szemer\'edi's
+theorem, III: a polylogarithmic bound for $r_4(N)$}, 2017,
+\href{https://arxiv.org/abs/1705.01703}{arXiv:1705.01703}.
+\bibitem{tv} T. Tao and V. Vu, \emph{Additive Combinatorics},
+Cambridge University Press, 2006, Exercise 10.0.6.
+\bibitem{e3} T. F. Bloom, \emph{Erd\H{o}s Problems},
+\href{https://www.erdosproblems.com/3}{Problem 3}.
+\bibitem{e142} T. F. Bloom, \emph{Erd\H{o}s Problems},
+\href{https://www.erdosproblems.com/142}{Problem 142}.
+\bibitem{oai} OpenAI, \emph{Family 159}, formal progressions source,
+\href{https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions}{pinned source at 3344da59}.
+\end{thebibliography}
+\end{document}

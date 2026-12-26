@@ -1,0 +1,5 @@
+'Family159Independent.reciprocal_subtype_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family159Independent.subtype_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family159Independent.contains_progression_of_divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family159Independent.APFree.mono' does not depend on any axioms
+'Family159Independent.reciprocal_of_progression_free_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

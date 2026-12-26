@@ -1,0 +1,23 @@
+# Erdős Problem #3: reciprocal sums and progression-free density
+
+**Status:** independently reconstructed conditional transfer, not a new proof of Erdős Problem #3. The upstream OpenAI Family 159 result is separate; this repository neither reissues its proof nor claims its priority. No new density estimate is established here.
+
+For fixed (k\ge3), let (r_k(N)) be the largest size of a (k)-term-progression-free subset of ([1,N]). The paper proves the classical equivalence between convergence of all (k)-AP-free reciprocal sums and summability of the dyadic densities (r_k(2^j)/2^j), supplies explicit finite harmonic comparison constants, and gives a local-periodic density (D-flow) reformulation. The analytic density premise is not derived.
+
+## Evidence
+
+- [Paper (PDF)](paper/reciprocal-density.pdf) and [LaTeX](paper/reciprocal-density.tex): elementary two-way summability proof, finite comparison, periodic all-scale transfer, and explicit connection to the conditional progression theorem.
+- [Lean source and sealed build/fresh evidence](lean/README.md): independently authored three-module implication from an **assumed** logarithmically summable density estimate; eleven audited named endpoints, standard axioms only, fresh recursive kernel replay at exact Lean/Mathlib pins. This is an existing receipt copied byte-for-byte, not a new repository CI result.
+- [Finite controls](evidence/harmonic/README.md): exact rational tests of finite extremal and harmonic comparisons, separated intervals, and D-flow cutoffs.
+- [Reproduction](REPRODUCE.md): portable source/manifest checks and exact Lean replay.
+- [Sources and scopes](SOURCES.md): primary antecedents and related problems.
+
+The implication proved in Lean is: if, for every sufficiently large (N), each (k)-AP-free (S\subset[1,N]) satisfies
+[
+ |S|\le C N\exp[-c(\log\log N)^{1+\eta}],\quad C\ge0,\ c,\eta>0,
+]
+then any positive-integer set with divergent reciprocal sum contains a proper (k)-term progression. The full density-bound theorem is a separate dependency and has not been independently reproduced here.
+
+The known reciprocal-sum equivalence is attributed to Green–Tao's citation of Tao–Vu Exercise 10.0.6. Erdős #142 and Tao 4c concern finer asymptotics of (r_3(N)); M03 (upper bounds on (r_4)) and the general fixed-(k) density estimates are distinct. A lower bound construction for (r_3), or even an isolated improving decimal coefficient, does not prove reciprocal convergence. OpenAI release item 160 concerns van der Waerden numbers and is not Erdős #160.
+
+This is a research evidence package, not peer-reviewed certification or a new mathematical priority claim.

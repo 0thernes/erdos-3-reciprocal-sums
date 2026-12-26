@@ -1,0 +1,9 @@
+# Source attribution and boundaries
+
+- [Erdős Problem #3](https://www.erdosproblems.com/3): divergent reciprocal sum and arbitrarily long arithmetic progressions.
+- Green and Tao, [New bounds for Szemerédi's theorem, III: a polylogarithmic bound for r4(N)](https://arxiv.org/abs/1705.01703), introduction, citing Tao–Vu, *Additive Combinatorics*, Exercise 10.0.6. This is the antecedent for the classical equivalence used here.
+- [OpenAI math, exact source 3344da59991ed94f9ba711217b29c1d760badfa6](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions); [initial source adc7f1241b42e322a6451854ab7e4b4c146bf78a](https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/Progressions). Family 159 is upstream context: its selected formal reciprocal conclusion and the named density estimate are distinct from the stronger rate in the manuscript summary. No upstream source is copied into this package.
+- [Erdős Problem #142](https://www.erdosproblems.com/142) and [Tao optimization constants, 4c](https://github.com/teorth/optimizationproblems/blob/main/constants/4c.md). The Behrend coefficient is a finer (r_3) asymptotic; it is not the same proposition as #3.
+- [Erdős Problem #160](https://www.erdosproblems.com/160) concerns a different coloring predicate. OpenAI release item 160 is not identified with that problem.
+
+The elementary D-flow comparison is proved anew in the paper. Its prior standalone source packet manifest SHA-256 is 8f4705bc30f4f83e728e870052dca52906760366d29de374930e270d88be522a. The Lean density implication is the independent formal proof package sealed by manifest 745c4cd730f61533e97b22975f04a98497f1bc8d3f57e147146c4d639f69770a. The harmonic proof/check package manifest is 031cc25257d33156a7c85d8871262827e635963ffbc0498935f6642988a07982. These are copied with exact bytes in the corresponding subdirectories.

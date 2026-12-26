@@ -1,0 +1,6 @@
+# Preserve exact original receipt bytes; normalize only newly authored text.
+* text eol=lf
+lean/** -text
+evidence/harmonic/** -text
+*.pdf -text
+CHECKSUMS.sha256 -text

@@ -1,0 +1,7 @@
+{
+  "contained_AP3_checks": 278938,
+  "finite_harmonic_comparisons": 48,
+  "dyadic_monotonicity_checks": 12,
+  "Dflow_shift_checks": 5616,
+  "status": "PASS"
+}
