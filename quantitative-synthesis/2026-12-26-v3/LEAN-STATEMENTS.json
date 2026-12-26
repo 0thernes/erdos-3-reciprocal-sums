@@ -1,0 +1,127 @@
+{
+  "release": "5f501ff6617bc4317d2870ebed52b79dec5cc902",
+  "original_fresh_exit": 0,
+  "scope": "conditional reciprocal transfer only",
+  "declarations": [
+    {
+      "name": "reciprocal_nonneg",
+      "namespace": "Family159Independent",
+      "source": "lean/Bridge.lean",
+      "line": 17,
+      "source_sha256": "8914a1f36adb724515f132cec246503d414df056a079a4a3f7e827b138853c20",
+      "statement": "theorem reciprocal_nonneg (A : Set ℕ) (n : ℕ) : 0 ≤ reciprocal A n",
+      "separately_audited": false,
+      "scope": "compiled and used transitively; no separate axiom print"
+    },
+    {
+      "name": "block_bound",
+      "namespace": "Family159Independent",
+      "source": "lean/Bridge.lean",
+      "line": 22,
+      "source_sha256": "8914a1f36adb724515f132cec246503d414df056a079a4a3f7e827b138853c20",
+      "statement": "theorem block_bound (A : Set ℕ) (j : ℕ) :\n    ∑ n ∈ Finset.Ico (2^j) (2^(j+1)), reciprocal A n ≤ count A (2^(j+1)) / (2:ℝ)^j",
+      "separately_audited": true,
+      "scope": "standard axioms only; original fresh recursive check"
+    },
+    {
+      "name": "sum_dyadic_bound",
+      "namespace": "Family159Independent",
+      "source": "lean/Bridge.lean",
+      "line": 43,
+      "source_sha256": "8914a1f36adb724515f132cec246503d414df056a079a4a3f7e827b138853c20",
+      "statement": "theorem sum_dyadic_bound (A : Set ℕ) (j : ℕ) :\n    ∑ n ∈ Finset.range (2^j), reciprocal A n ≤\n      ∑ k ∈ Finset.range j, count A (2^(k+1)) / (2:ℝ)^k",
+      "separately_audited": true,
+      "scope": "standard axioms only; original fresh recursive check"
+    },
+    {
+      "name": "summable_of_dyadic_count",
+      "namespace": "Family159Independent",
+      "source": "lean/Bridge.lean",
+      "line": 53,
+      "source_sha256": "8914a1f36adb724515f132cec246503d414df056a079a4a3f7e827b138853c20",
+      "statement": "theorem summable_of_dyadic_count (A : Set ℕ)\n    (h : Summable (fun j : ℕ => count A (2^(j+1)) / (2:ℝ)^j)) :\n    Summable (reciprocal A)",
+      "separately_audited": true,
+      "scope": "standard axioms only; original fresh recursive check"
+    },
+    {
+      "name": "eventually_loglog_decay",
+      "namespace": "Family159Independent",
+      "source": "lean/LogDecay.lean",
+      "line": 6,
+      "source_sha256": "88d26c11715a958e81998efd43a8db97d5cb534d708a0622e6896d1065e7d477",
+      "statement": "theorem eventually_loglog_decay (c eta : ℝ) (hc : 0 < c) (he : 0 < eta) :\n    ∀ᶠ j : ℕ in atTop,\n      Real.exp (-c * (Real.log (((j:ℝ)+1) * Real.log 2)) ^ (1+eta)) ≤\n        (((j:ℝ)+1) * Real.log 2) ^ (-2:ℝ)",
+      "separately_audited": true,
+      "scope": "standard axioms only; original fresh recursive check"
+    },
+    {
+      "name": "summable_loglog_density",
+      "namespace": "Family159Independent",
+      "source": "lean/LogDecay.lean",
+      "line": 27,
+      "source_sha256": "88d26c11715a958e81998efd43a8db97d5cb534d708a0622e6896d1065e7d477",
+      "statement": "theorem summable_loglog_density (c eta : ℝ) (hc : 0 < c) (he : 0 < eta) :\n    Summable (fun j : ℕ => Real.exp (-c * (Real.log (((j:ℝ)+1) * Real.log 2)) ^ (1+eta)))",
+      "separately_audited": true,
+      "scope": "standard axioms only; original fresh recursive check"
+    },
+    {
+      "name": "summable_of_loglog_count",
+      "namespace": "Family159Independent",
+      "source": "lean/LogDecay.lean",
+      "line": 41,
+      "source_sha256": "88d26c11715a958e81998efd43a8db97d5cb534d708a0622e6896d1065e7d477",
+      "statement": "theorem summable_of_loglog_count (A : Set ℕ) (C c eta : ℝ) (_hC : 0 ≤ C)\n    (hc : 0 < c) (he : 0 < eta)\n    (h : ∀ᶠ N : ℕ in atTop,\n      count A N ≤ C * (N:ℝ) * Real.exp (-c*(Real.log (Real.log (N:ℝ)))^(1+eta))) :\n    Summable (reciprocal A)",
+      "separately_audited": true,
+      "scope": "standard axioms only; original fresh recursive check"
+    },
+    {
+      "name": "APFree.mono",
+      "namespace": "Family159Independent",
+      "source": "lean/Progression.lean",
+      "line": 8,
+      "source_sha256": "9ef2c9b259a21b25acadac7458d3bd82d1aafa7de07b987b63e743035e2e9c4b",
+      "statement": "theorem APFree.mono {A B : Set ℕ} {k : ℕ} (h : APFree B k) (hAB : A ⊆ B) :\n    APFree A k",
+      "separately_audited": true,
+      "scope": "axiom-free; original fresh recursive check"
+    },
+    {
+      "name": "reciprocal_of_progression_free_bound",
+      "namespace": "Family159Independent",
+      "source": "lean/Progression.lean",
+      "line": 13,
+      "source_sha256": "9ef2c9b259a21b25acadac7458d3bd82d1aafa7de07b987b63e743035e2e9c4b",
+      "statement": "theorem reciprocal_of_progression_free_bound\n    (A : Set ℕ) (k : ℕ) (hA : APFree A k) (h0 : 0 ∉ A)\n    (C c eta : ℝ) (hC : 0 ≤ C) (hc : 0 < c) (he : 0 < eta)\n    (density_bound : ∀ᶠ N : ℕ in atTop, ∀ S : Finset ℕ,\n      S ⊆ Finset.Icc 1 N → APFree (↑S : Set ℕ) k →\n        (S.card:ℝ) ≤ C*(N:ℝ)*Real.exp (-c*(Real.log (Real.log (N:ℝ)))^(1+eta))) :\n    Summable (reciprocal A)",
+      "separately_audited": true,
+      "scope": "standard axioms only; original fresh recursive check"
+    },
+    {
+      "name": "reciprocal_subtype_iff",
+      "namespace": "Family159Independent",
+      "source": "lean/Progression.lean",
+      "line": 37,
+      "source_sha256": "9ef2c9b259a21b25acadac7458d3bd82d1aafa7de07b987b63e743035e2e9c4b",
+      "statement": "theorem reciprocal_subtype_iff (A : Set ℕ) :\n    Summable (reciprocal A) ↔ Summable (fun n : A => ((n.val:ℕ):ℝ)⁻¹)",
+      "separately_audited": true,
+      "scope": "standard axioms only; original fresh recursive check"
+    },
+    {
+      "name": "subtype_reciprocal",
+      "namespace": "Family159Independent",
+      "source": "lean/Progression.lean",
+      "line": 46,
+      "source_sha256": "9ef2c9b259a21b25acadac7458d3bd82d1aafa7de07b987b63e743035e2e9c4b",
+      "statement": "theorem subtype_reciprocal (A : Set ℕ) (h : Summable (reciprocal A)) :\n    Summable (fun n : A => ((n.val:ℕ):ℝ)⁻¹)",
+      "separately_audited": true,
+      "scope": "standard axioms only; original fresh recursive check"
+    },
+    {
+      "name": "contains_progression_of_divergence",
+      "namespace": "Family159Independent",
+      "source": "lean/Progression.lean",
+      "line": 53,
+      "source_sha256": "9ef2c9b259a21b25acadac7458d3bd82d1aafa7de07b987b63e743035e2e9c4b",
+      "statement": "theorem contains_progression_of_divergence\n    (A : Set ℕ) (k : ℕ) (h0 : 0 ∉ A)\n    (C c eta : ℝ) (hC : 0 ≤ C) (hc : 0 < c) (he : 0 < eta)\n    (density_bound : ∀ᶠ N : ℕ in atTop, ∀ S : Finset ℕ,\n      S ⊆ Finset.Icc 1 N → APFree (↑S : Set ℕ) k →\n        (S.card:ℝ) ≤ C*(N:ℝ)*Real.exp (-c*(Real.log (Real.log (N:ℝ)))^(1+eta)))\n    (hdiv : ¬ Summable (fun n : A => ((n.val:ℕ):ℝ)⁻¹)) :\n    ∃ x d : ℕ, 0 < d ∧ ∀ i : ℕ, i < k → x+i*d ∈ A",
+      "separately_audited": true,
+      "scope": "standard axioms only; original fresh recursive check"
+    }
+  ]
+}

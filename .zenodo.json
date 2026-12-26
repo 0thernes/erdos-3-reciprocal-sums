@@ -1,12 +1,12 @@
 {
-  "title": "Reciprocal sums, extremal densities and local periodic avoidance",
+  "title": "Erdos Problem #3: reciprocal sums and quantitative source-to-theorem reconstruction",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "An exposition of the classical Erdős Problem #3 dyadic summability equivalence and separated-interval converse, uniform finite harmonic bounds, exact periodic-density reformulation, and a three-module independent Lean 4 proof of a conditional density-to-progression implication. The density premise is not established here. AI-assisted research under human direction; not externally peer reviewed.",
+  "description": "Versioned mathematical research companion for Erdos Problem #3: classical reciprocal-summability equivalence, finite harmonic comparison and periodic density; original independently kernel-checked conditional Lean 4 bridge; reviewed quantitative outer and inner theorem reconstructions from explicit pinned source contracts; academic exposition, claim/disproof/errata ledger and reproducibility evidence. The deep density-generating contracts are not independently established here. AI-assisted under human direction; not externally peer reviewed.",
   "creators": [
     {
       "name": "Donahue, Alexander Stephen",
-      "affiliation": "Independent Researcher",
+      "affiliation": "Independent Researcher, Spokane, Washington",
       "orcid": "0009-0006-8168-9648"
     }
   ],
@@ -19,5 +19,6 @@
     "Lean 4",
     "formal verification"
   ],
-  "notes": "Prepared metadata only. No DOI or deposit is asserted. License and release details require separate confirmation."
+  "notes": "Apache-2.0 applies to original repository materials. Third-party materials retain their original licenses; see NOTICE.md. GitHub integration enabled; no DOI or deposit asserted until confirmed.",
+  "license": "Apache-2.0"
 }

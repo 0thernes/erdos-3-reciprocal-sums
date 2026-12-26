@@ -1,0 +1,10 @@
+{
+  "v2_commit": "ad77b84895a69c15870c41327856dca3ef4f6426",
+  "v2_outer_manifest_sha256": "06fb58338baf0805f6d3d5f04b6765ddfda11977aa97d77bbb19807096816bfd",
+  "v2_inner_manifest_sha256": "9a435ea32a0af4038888a5970d19f67dc4eb95ca5828c786f4ae8b70a7128e52",
+  "old_tex_sha256": "a476ede10259500bdc8cbc7600522128147237993f535fd4b58313c77f644f7d",
+  "new_tex_sha256": "2f73c21d6f656fade413b82edfd494db6cb80d419d58e3d6e6770095e379ec15",
+  "old_pdf_sha256": "f2995dec0ee2be6554ed1dbeee28d51ef1a7640d6280e7fee8fdd0757b8ee3ec",
+  "new_pdf_sha256": "bddd706056c25d890ebf870850bb44db51c37de90d73b91ad51a9d49da6e9a97",
+  "changes": "Author metadata, MSC codes, introduction, proof section headings, verification architecture, bibliography, explicit no fresh upstream replay in this edition; no mathematical claim strengthened."
+}

@@ -1,0 +1,12 @@
+# Errata and evidence boundaries
+
+Version 3 is additive and does not overwrite the original release or v2.
+
+1. **Amplification domain.** The first draft's p>=2 did not visibly include n0<=p. The revised v2 and academic edition use p>=max(2,n0); the later threshold already guarantees it. No terminal estimate changes.
+2. **Partition domain.** N and H are positive integers, not arbitrary positive reals. Source PolynomialCoordinatePartition.lean:1004 quantifies natural lengths. The actual reset schedule is integral.
+3. **Removal normalization.** On K|G| vertices choose epsilon<theta/K^(K-1); normalized simplex count conversion has factor K^K (and fixed labeling factor). The revised proof specifies this.
+4. **Rate mismatch.** The separately public manuscript states exp(-c(log N)^epsilon) decay; pinned Model.lean:31 and Conclusions.lean:35 declare exp(-c(log log N)^(1+eta)). Both have reciprocal consequences, but the selected reciprocal theorem is not equivalent to either quantitative rate. The manuscript is not refuted by this discrepancy or an independent-linear generic reset barrier.
+5. **Formal scope.** The independent three-module Lean code only yields reciprocal convergence/positive-step AP from an eventual finite density bound. Twelve theorem declarations, eleven explicit named axiom reports, one transitive nonnegative lemma. Its old fresh kernel exit0 does not prove the density premise, the analytic converse, the D-flow theorem, the v2 outer/inner adapters, or an upstream source rebuild.
+6. **Source dependency.** The independent mathematical main theorem includes explicit deep source contracts: productive CRT windows/conversion, zero-stage scalar geometry, prepared native inverse and marked-front physical terminal, simultaneous monomial recurrence, normalized freezing. Source-specific removal is separate; established hypergraph removal suffices for the external terminal. These are not Lean axioms introduced here.
+7. **Publication.** There is no new DOI, SWHID, universal priority, peer review, mathematical registry validation, or complete independent proof claim. Existing GitHub commits are exact version locators only.
+8. **Related problems.** Erdos #142 is a finer asymptotic 3-AP extremal problem; M03 is 4-AP upper bounds. Conditional specialization does not give an independently verified record or an exact constant. OpenAI release item 160 is not the same label as Erdos Problem 160.

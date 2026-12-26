@@ -1,0 +1,9 @@
+{
+  "pages": 17,
+  "rendered_pages": 17,
+  "out_of_bounds_spans": [],
+  "embedded_files": 0,
+  "pdf_sha256": "bddd706056c25d890ebf870850bb44db51c37de90d73b91ad51a9d49da6e9a97",
+  "author_metadata_visible": true,
+  "build": "Tectonic --only-cached exit 0; no overfull/underfull warning observed; fontconfig emitted environment warning, pages all rendered"
+}

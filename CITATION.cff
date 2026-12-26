@@ -1,11 +1,11 @@
 cff-version: 1.2.0
-title: "Reciprocal sums, extremal densities and local periodic avoidance"
+title: "Erdos Problem #3: reciprocal sums and quantitative source-to-theorem reconstruction"
 message: "Cite this evidence package with its exact Git revision."
 authors:
   - family-names: "Donahue"
     given-names: "Alexander Stephen"
     orcid: "https://orcid.org/0009-0006-8168-9648"
-    affiliation: "Independent Researcher"
+    affiliation: "Independent Researcher, Spokane, Washington"
 abstract: "Exposition of the classical Erdős Problem #3 reciprocal-summability equivalence, finite harmonic comparison, local periodic density reformulation, and an independent Lean proof of a conditional density-to-progression implication. The density premise is not proved. AI-assisted research; not externally peer reviewed."
 repository-code: "https://github.com/0thernes/erdos-3-reciprocal-sums"
 keywords:
@@ -14,3 +14,4 @@ keywords:
   - "arithmetic progressions"
   - "reciprocal sums"
   - "Lean 4"
+license: Apache-2.0
