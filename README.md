@@ -2,7 +2,7 @@
 
 **Status:** independently reconstructed conditional transfer, not a new proof of Erdős Problem #3. The upstream OpenAI Family 159 result is separate; this repository neither reissues its proof nor claims its priority. No new density estimate is established here.
 
-For fixed (k\ge3), let (r_k(N)) be the largest size of a (k)-term-progression-free subset of ([1,N]). The paper proves the classical equivalence between convergence of all (k)-AP-free reciprocal sums and summability of the dyadic densities (r_k(2^j)/2^j), supplies explicit finite harmonic comparison constants, and gives a local-periodic density (D-flow) reformulation. The analytic density premise is not derived.
+For fixed $k\ge3$, let $r_k(N)$ be the largest size of a $k$-term-progression-free subset of $[1,N]$. The paper proves the classical equivalence between convergence of all $k$-AP-free reciprocal sums and summability of the dyadic densities $r_k(2^j)/2^j$, supplies explicit finite harmonic comparison constants, and gives a local-periodic density (D-flow) reformulation. The analytic density premise is not derived.
 
 ## Evidence
 
@@ -12,12 +12,18 @@ For fixed (k\ge3), let (r_k(N)) be the largest size of a (k)-term-progression-fr
 - [Reproduction](REPRODUCE.md): portable source/manifest checks and exact Lean replay.
 - [Sources and scopes](SOURCES.md): primary antecedents and related problems.
 
-The implication proved in Lean is: if, for every sufficiently large (N), each (k)-AP-free (S\subset[1,N]) satisfies
-[
- |S|\le C N\exp[-c(\log\log N)^{1+\eta}],\quad C\ge0,\ c,\eta>0,
-]
-then any positive-integer set with divergent reciprocal sum contains a proper (k)-term progression. The full density-bound theorem is a separate dependency and has not been independently reproduced here.
+The implication proved in Lean is: if, for every sufficiently large $N$, each $k$-AP-free $S\subset[1,N]$ satisfies
 
-The known reciprocal-sum equivalence is attributed to Green–Tao's citation of Tao–Vu Exercise 10.0.6. Erdős #142 and Tao 4c concern finer asymptotics of (r_3(N)); M03 (upper bounds on (r_4)) and the general fixed-(k) density estimates are distinct. A lower bound construction for (r_3), or even an isolated improving decimal coefficient, does not prove reciprocal convergence. OpenAI release item 160 concerns van der Waerden numbers and is not Erdős #160.
+$$
+|S|\le C N\exp[-c(\log\log N)^{1+\eta}],\qquad C\ge0,\ c,\eta>0,
+$$
+
+then any positive-integer set with divergent reciprocal sum contains a proper $k$-term progression. The full density-bound theorem is a separate dependency and has not been independently reproduced here.
+
+The known reciprocal-sum equivalence is attributed to Green–Tao's citation of Tao–Vu Exercise 10.0.6. Erdős #142 and Tao 4c concern finer asymptotics of $r_3(N)$; M03 (upper bounds on $r_4$) and the general fixed-$k$ density estimates are distinct. A lower bound construction for $r_3$, or even an isolated improving decimal coefficient, does not prove reciprocal convergence. OpenAI release item 160 concerns van der Waerden numbers and is not Erdős #160.
+
+## Contribution and citation
+
+Alexander S. Donahue ([ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648)) directed this research. AI assistants (ChatGPT/Dot collaborative research agents) contributed to proof reconstruction, drafting, Lean implementations, independent internal checks and repository preparation under human direction. Primary-source antecedents are credited explicitly; internal machine and AI review do not constitute external peer review, endorsement or a mathematical priority claim. Cite an exact Git revision using [CITATION.cff](CITATION.cff). The [Zenodo metadata](.zenodo.json) is prepared for a possible future deposit; no DOI or license is asserted here.
 
 This is a research evidence package, not peer-reviewed certification or a new mathematical priority claim.

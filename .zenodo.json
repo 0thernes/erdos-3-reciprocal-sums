@@ -1,0 +1,23 @@
+{
+  "title": "Reciprocal sums, extremal densities and local periodic avoidance",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "An exposition of the classical Erdős Problem #3 dyadic summability equivalence and separated-interval converse, uniform finite harmonic bounds, exact periodic-density reformulation, and a three-module independent Lean 4 proof of a conditional density-to-progression implication. The density premise is not established here. AI-assisted research under human direction; not externally peer reviewed.",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "keywords": [
+    "Erdős Problem #3",
+    "additive combinatorics",
+    "reciprocal sums",
+    "arithmetic progressions",
+    "periodic avoidance",
+    "Lean 4",
+    "formal verification"
+  ],
+  "notes": "Prepared metadata only. No DOI or deposit is asserted. License and release details require separate confirmation."
+}
